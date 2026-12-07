@@ -1,24 +1,51 @@
 /* =========================================================
-   Lógica de la web. Para cambiar textos o proyectos,
+   Lógica de la web. Para cambiar textos, proyectos o el Lab,
    edita contenido.js (no hace falta tocar este archivo).
    ========================================================= */
+
 /* Valores por defecto: si falta algún campo en contenido.js, la web sigue funcionando */
 const C = Object.assign({
+  tituloPestana: "", descripcionGoogle: "",
   logo: "", frase: "", presentacion: "", email: "", instagram: "#", linkedin: "#",
   servicios: [], clientes: [], proyectos: [],
   contactoTitulo: "Cuéntame tu proyecto",
   contactoIntro: "Te respondo en menos de 48 horas.",
-  tiposProyecto: ["Identidad", "Web / digital", "Motion", "Dirección de arte", "Otro"],
-  presupuestos: [],   // si no hay presupuestos, esa pregunta no se muestra
+  tiposProyecto: ["Dirección creativa", "Vídeo", "Foto", "Otro"],
+  presupuestos: [],
   mensajeEnviado: "¡Gracias! Lo he recibido y te escribo muy pronto.",
+  worksIntro: "Proyectos seleccionados",
+  labIntro: "Pruebas, proyectos personales y cosas que hago por el gusto de hacerlas.",
+  lab: [],
 }, window.CONTENIDO || {});
-const PROJECTS = C.proyectos;
+
+const PROJECTS = (C.proyectos || []).filter((p) => p && p.titulo);
+const LAB = (C.lab || []).filter((x) => x && x.titulo);
 const $ = (id) => document.getElementById(id);
 const body = document.body;
 const pad = (n) => String(n).padStart(2, "0");
+const slug = (t) => String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const list = (v) => (Array.isArray(v) ? v : v ? [v] : []).filter(Boolean);
+
+/* Fondo provisional (gradiente) a partir de un color */
+const placeholder = (c) => `radial-gradient(40% 54% at 50% 50%, color-mix(in srgb, ${c} 45%, white), ${c} 55%, #020306)`;
+const isColor = (s) => /^#|^rgb|^hsl/.test(s || "");
+const isVideo = (s) => /\.(mp4|webm|mov)$/i.test(s || "");
+
+/* Crea un vídeo, imagen o color según lo que haya */
+function mediaNode(src, color, { autoplay = false } = {}) {
+  if (src && isVideo(src)) {
+    const v = Object.assign(document.createElement("video"), { src, muted: true, loop: true, playsInline: true, preload: "metadata", autoplay });
+    return v;
+  }
+  if (src && !isColor(src)) return Object.assign(document.createElement("img"), { src, alt: "", loading: "lazy", decoding: "async" });
+  const d = el("div", "ph");
+  d.style.background = placeholder(isColor(src) ? src : color || "#3F6FD8");
+  return d;
+}
 
 /* ---------- Textos generales ---------- */
-document.title = C.tituloPestana;
+document.title = C.tituloPestana || C.logo;
 document.querySelector('meta[name="description"]').content = C.descripcionGoogle;
 $("logo").textContent = C.logo;
 $("hTotal").textContent = pad(PROJECTS.length);
@@ -29,26 +56,19 @@ $("emailTxt2").textContent = C.email;
 document.querySelectorAll(".js-mail").forEach((a) => (a.href = "mailto:" + C.email));
 $("ig").href = C.instagram;
 $("li").href = C.linkedin;
-const fillList = (id, items) => (items || []).filter(Boolean).forEach((t) => {
-  const li = document.createElement("li"); li.textContent = t; $(id).appendChild(li);
-});
+const fillList = (id, items) => list(items).forEach((t) => $(id).appendChild(el("li", null, t)));
 fillList("servicios", C.servicios);
 fillList("clientes", C.clientes);
 
-/* ---------- Capas de media ---------- */
-const placeholder = (c) => `radial-gradient(40% 54% at 50% 50%, color-mix(in srgb, ${c} 45%, white), ${c} 55%, #020306)`;
-
+/* =========================================================
+   HOME — título gigante con el vídeo dentro
+   ========================================================= */
 const layers = PROJECTS.map((p) => {
-  const el = document.createElement("div");
-  el.className = "layer";
-  if (p.video) {
-    const v = Object.assign(document.createElement("video"), { src: p.video, muted: true, loop: true, playsInline: true, preload: "metadata" });
-    el.appendChild(v);
-  } else {
-    el.style.background = placeholder(p.color || "#3F6FD8");
-  }
-  $("media").appendChild(el);
-  return el;
+  const l = el("div", "layer");
+  if (p.video) l.appendChild(mediaNode(p.video));
+  else l.style.background = placeholder(p.color || "#3F6FD8");
+  $("media").appendChild(l);
+  return l;
 });
 
 let current = -1;
@@ -64,25 +84,22 @@ function showMedia(i) {
   current = i;
 }
 
-/* ---------- HOME ---------- */
 const bars = PROJECTS.map(() => $("progress").appendChild(document.createElement("i")));
-const swap = (el, text) => {
-  const s = document.createElement("span"); s.className = "swap"; s.textContent = text;
-  el.replaceChildren(s);
-};
+const swap = (node, text) => { const s = el("span", "swap", text); node.replaceChildren(s); };
+
 function setHome(i) {
   const p = PROJECTS[i];
+  if (!p) return;
   showMedia(i);
   swap($("hNum"), pad(i + 1));
-  swap($("hClient"), p.cliente);
+  swap($("hClient"), p.cliente || "");
   swap($("hTitle"), p.titulo);
   fitTitle();
-  swap($("hYear"), p.año);
+  swap($("hYear"), p.año || "");
   bars.forEach((b, k) => b.classList.toggle("is-on", k === i));
-  if (typeof updateCursorText === "function" && body.classList.contains("cursor-on")) updateCursorText();
+  if (body.classList.contains("cursor-on")) updateCursorText();
 }
 
-/* Ajusta el tamaño del título para que ocupe ~92% del ancho */
 function fitTitle() {
   const t = $("hTitle"), frame = document.querySelector(".frame");
   t.style.fontSize = "100px";
@@ -96,14 +113,14 @@ document.fonts && document.fonts.ready.then(fitTitle);
 
 let locked = false;
 function step(dir) {
-  if (locked || body.dataset.view !== "home" || !$("player").hidden) return;
+  if (locked || body.dataset.view !== "home" || !$("player").hidden || !PROJECTS.length) return;
   locked = true;
   setHome((current + dir + PROJECTS.length) % PROJECTS.length);
   setTimeout(() => (locked = false), 1100);
 }
 window.addEventListener("wheel", (e) => { if (Math.abs(e.deltaY) > 8) step(e.deltaY > 0 ? 1 : -1); }, { passive: true });
 window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closePlayer();
+  if (e.key === "Escape") { closePlayer(); closeLab(); }
   if (["ArrowRight", "ArrowDown"].includes(e.key)) step(1);
   if (["ArrowLeft", "ArrowUp"].includes(e.key)) step(-1);
 });
@@ -115,46 +132,160 @@ window.addEventListener("touchend", (e) => {
   if (Math.abs(d) > 40) step(d > 0 ? 1 : -1);
   touchY = null;
 });
+document.querySelector(".view--home").addEventListener("click", () => {
+  if (PROJECTS[current]) location.hash = "works/" + slug(PROJECTS[current].titulo);
+});
 
-/* ---------- WORKS ---------- */
+/* =========================================================
+   WORKS — índice con más información + vista previa
+   ========================================================= */
+$("worksIntro").textContent = C.worksIntro;
+$("worksCount").textContent = `(${pad(PROJECTS.length)})`;
+
 PROJECTS.forEach((p, i) => {
-  const li = document.createElement("li");
-  li.className = "cell";
-  li.dataset.index = i;
-  li.innerHTML = `<div class="cell__rule"></div><p class="cell__year"></p><p class="cell__title"></p><p class="cell__client"></p>`;
-  li.querySelector(".cell__year").textContent = p.año;
-  li.querySelector(".cell__title").textContent = p.titulo;
-  li.querySelector(".cell__client").textContent = p.cliente;
-  $("grid").appendChild(li);
+  const a = el("a", "row");
+  a.href = "#works/" + slug(p.titulo);
+  a.dataset.index = i;
+  a.append(
+    el("span", "row__num", pad(i + 1)),
+    el("span", "row__title", p.titulo),
+    el("span", "row__client", p.cliente || ""),
+    el("span", "row__role", p.rol || ""),
+    el("span", "row__year", p.año || ""),
+  );
+  $("rows").appendChild(a);
 });
-const cells = [...document.querySelectorAll(".cell")];
 
-$("grid").addEventListener("pointerover", (e) => {
-  const c = e.target.closest(".cell");
-  if (!c) return;
-  body.classList.add("is-hovering");
-  hoverIdx = +c.dataset.index;
-  cells.forEach((x) => x.classList.toggle("is-active", x === c));
-  showMedia(+c.dataset.index);
+/* Miniatura que sigue al ratón por la lista */
+const preview = $("preview");
+let previewIdx = null;
+$("rows").addEventListener("pointerover", (e) => {
+  const r = e.target.closest(".row");
+  if (!r) return;
+  const i = +r.dataset.index;
+  if (i !== previewIdx) {
+    previewIdx = i;
+    const p = PROJECTS[i];
+    preview.replaceChildren(mediaNode(p.video || p.portada, p.color, { autoplay: true }));
+    const v = preview.querySelector("video"); if (v) v.play().catch(() => {});
+  }
+  body.classList.add("preview-on");
 });
-$("grid").addEventListener("pointerleave", () => {
-  body.classList.remove("is-hovering");
-  hoverIdx = null; body.classList.remove("cursor-on");
-  cells.forEach((x) => x.classList.remove("is-active"));
-});
-$("grid").addEventListener("click", (e) => {
-  const c = e.target.closest(".cell");
-  if (c) openProject(+c.dataset.index);
-});
-document.querySelector(".view--home").addEventListener("click", () => openProject(current));
+$("rows").addEventListener("pointerleave", () => { body.classList.remove("preview-on"); previewIdx = null; });
 
-/* ---------- Vídeo completo (YouTube) ---------- */
+/* =========================================================
+   FICHA DE PROYECTO (#works/nombre)
+   ========================================================= */
+function renderCase(i) {
+  const p = PROJECTS[i];
+  const box = $("caseBody");
+  box.replaceChildren();
+  $("caseCount").textContent = `${pad(i + 1)} / ${pad(PROJECTS.length)}`;
+
+  // Cabecera
+  const head = el("header", "case__head");
+  head.append(el("p", "case__eyebrow", [p.cliente, p.año].filter(Boolean).join(" — ")), el("h2", "case__title", p.titulo));
+  box.appendChild(head);
+
+  // Media principal
+  const hero = el("div", "case__hero");
+  hero.appendChild(mediaNode(p.video || p.portada, p.color, { autoplay: true }));
+  if (youtubeId(p.youtube)) {
+    const b = el("button", "case__play");
+    b.innerHTML = '<i class="dot"></i>Ver vídeo completo';
+    b.addEventListener("click", () => openPlayer(p.youtube));
+    hero.appendChild(b);
+  }
+  box.appendChild(hero);
+  const hv = hero.querySelector("video"); if (hv) hv.play().catch(() => {});
+
+  // Datos
+  const meta = el("dl", "case__meta");
+  [["Cliente", p.cliente], ["Año", p.año], ["Rol", p.rol], ["Formato", p.formato]].forEach(([k, v]) => {
+    if (!v) return;
+    const d = el("div"); d.append(el("dt", null, k), el("dd", null, v)); meta.appendChild(d);
+  });
+  box.appendChild(meta);
+
+  // Texto + créditos
+  if (p.descripcion || list(p.creditos).length) {
+    const txt = el("section", "case__text");
+    txt.appendChild(el("h3", null, "Sobre el proyecto"));
+    const col = el("div");
+    list(p.descripcion).forEach((par) => col.appendChild(el("p", "case__desc", par)));
+    if (list(p.creditos).length) {
+      const ul = el("ul", "case__credits");
+      list(p.creditos).forEach((c) => {
+        const [rol, ...nombre] = String(c).split(":");
+        const li = el("li"); li.append(el("span", null, nombre.length ? rol.trim() : ""), el("span", null, (nombre.join(":") || rol).trim()));
+        ul.appendChild(li);
+      });
+      col.appendChild(ul);
+    }
+    txt.appendChild(col);
+    box.appendChild(txt);
+  }
+
+  // Galería
+  if (list(p.fotos).length) {
+    const g = el("div", "case__gallery");
+    list(p.fotos).forEach((f) => { const fig = el("figure"); fig.appendChild(mediaNode(f, p.color)); g.appendChild(fig); });
+    box.appendChild(g);
+  }
+
+  // Siguiente
+  const n = PROJECTS[(i + 1) % PROJECTS.length];
+  const next = el("a", "case__next");
+  next.href = "#works/" + slug(n.titulo);
+  next.append(el("span", null, "Siguiente proyecto"), el("strong", null, n.titulo + " →"));
+  box.appendChild(next);
+
+  $("caseScroll").scrollTop = 0;
+}
+
+/* =========================================================
+   LAB
+   ========================================================= */
+$("labIntro").textContent = C.labIntro;
+const sizes = { grande: "l", mediano: "m", pequeño: "s", pequeno: "s" };
+LAB.forEach((x, i) => {
+  const b = el("button", "lab-item lab-item--" + (sizes[(x.tamaño || x.tamano || "mediano").toLowerCase()] || "m"));
+  b.dataset.index = i;
+  const m = el("div", "lab-item__media"); m.appendChild(mediaNode(x.media, x.color));
+  const cap = el("div", "lab-item__cap");
+  cap.append(el("span", null, x.titulo), el("span", null, [x.tipo, x.año].filter(Boolean).join(" · ")));
+  b.append(m, cap);
+  b.addEventListener("pointerenter", () => { const v = m.querySelector("video"); if (v) v.play().catch(() => {}); });
+  b.addEventListener("pointerleave", () => { const v = m.querySelector("video"); if (v) v.pause(); });
+  b.addEventListener("click", () => openLab(i));
+  $("labGrid").appendChild(b);
+});
+if (!LAB.length) $("labGrid").appendChild(el("p", "lab-empty", "Próximamente."));
+
+function openLab(i) {
+  const x = LAB[i];
+  const m = $("labBoxMedia"); m.replaceChildren(mediaNode(x.media, x.color, { autoplay: true }));
+  const v = m.querySelector("video"); if (v) { v.controls = true; v.muted = false; v.play().catch(() => {}); }
+  $("labBoxTitle").textContent = x.titulo;
+  $("labBoxMeta").textContent = [x.tipo, x.año].filter(Boolean).join(" · ");
+  $("labBoxText").textContent = x.texto || "";
+  const a = $("labBoxLink");
+  a.hidden = !x.enlace; if (x.enlace) a.href = x.enlace;
+  $("labBox").hidden = false;
+}
+function closeLab() { $("labBox").hidden = true; $("labBoxMedia").replaceChildren(); }
+$("labBoxClose").addEventListener("click", closeLab);
+$("labBox").addEventListener("click", (e) => { if (e.target === $("labBox")) closeLab(); });
+
+/* =========================================================
+   VÍDEO COMPLETO (YouTube)
+   ========================================================= */
 function youtubeId(url) {
   const m = (url || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
   return m ? m[1] : null;
 }
-function openProject(i) {
-  const id = youtubeId(PROJECTS[i].youtube);
+function openPlayer(url) {
+  const id = youtubeId(url);
   if (!id) return;
   const f = document.createElement("iframe");
   f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
@@ -163,27 +294,26 @@ function openProject(i) {
   $("playerBox").replaceChildren(f);
   $("player").hidden = false;
 }
-function closePlayer() {
-  $("player").hidden = true;
-  $("playerBox").replaceChildren();
-}
+function closePlayer() { $("player").hidden = true; $("playerBox").replaceChildren(); }
 $("playerClose").addEventListener("click", closePlayer);
 $("player").addEventListener("click", (e) => { if (e.target === $("player")) closePlayer(); });
 
-/* ---------- Formulario de contacto (Netlify Forms) ---------- */
+/* =========================================================
+   CONTACTO (Netlify Forms)
+   ========================================================= */
 $("contactoTitulo").textContent = C.contactoTitulo;
 $("contactoIntro").textContent = C.contactoIntro;
-const chips = (id, name, items) => {
-  items = (items || []).filter(Boolean);
-  if (!items.length) { $(id).closest("fieldset").hidden = true; return; }   // sin opciones → se oculta la pregunta
+function chips(id, name, items) {
+  items = list(items);
+  if (!items.length) { $(id).closest("fieldset").hidden = true; return; }
   items.forEach((t, k) => {
-  const l = document.createElement("label"); l.className = "chip";
-  const i = Object.assign(document.createElement("input"), { type: "radio", name, value: t });
-  if (k === 0 && name === "tipo") i.required = true;
-  const sp = document.createElement("span"); sp.textContent = t;
-  l.append(i, sp); $(id).appendChild(l);
+    const l = el("label", "chip");
+    const i = Object.assign(document.createElement("input"), { type: "radio", name, value: t });
+    if (k === 0 && name === "tipo") i.required = true;
+    l.append(i, el("span", null, t));
+    $(id).appendChild(l);
   });
-};
+}
 chips("chipsTipo", "tipo", C.tiposProyecto);
 chips("chipsPresupuesto", "presupuesto", C.presupuestos);
 
@@ -198,41 +328,46 @@ $("form").addEventListener("submit", async (e) => {
       body: new URLSearchParams(new FormData(form)).toString(),
     });
     if (!res.ok) throw new Error(res.status);
-    form.reset(); form.classList.add("is-sent");
+    form.reset();
     status.textContent = C.mensajeEnviado;
   } catch {
     status.textContent = "No se ha podido enviar. Escríbeme a " + C.email;
   } finally { btn.disabled = false; }
 });
 
-/* ---------- Router (#home, #works, #info, #contacto) ---------- */
+/* =========================================================
+   ROUTER (#home, #works, #works/nombre, #lab, #info, #contacto)
+   ========================================================= */
+const VIEWS = ["home", "works", "lab", "info", "contacto"];
 function route() {
-  const view = location.hash.replace("#", "") || "home";
-  body.dataset.view = ["home", "works", "info", "contacto"].includes(view) ? view : "home";
-  body.classList.remove("is-hovering");
-  document.querySelectorAll(".nav a[data-view]").forEach((a) => a.classList.toggle("is-on", a.dataset.view === body.dataset.view));
-  if (body.dataset.view === "home") setHome(Math.max(current, 0));
+  const [view, sub] = (location.hash.replace("#", "") || "home").split("/");
+  let v = VIEWS.includes(view) ? view : "home";
+  if (v === "works" && sub) {
+    const i = PROJECTS.findIndex((p) => slug(p.titulo) === sub);
+    if (i >= 0) { renderCase(i); v = "case"; }
+  }
+  body.dataset.view = v;
+  body.classList.remove("preview-on", "cursor-on");
+  if (v !== "case") $("caseBody").replaceChildren();   // para el vídeo al salir
+  document.querySelectorAll(".nav a[data-view]").forEach((a) => a.classList.toggle("is-on", a.dataset.view === (v === "case" ? "works" : v)));
+  if (v === "home") setHome(Math.max(current, 0));
 }
 window.addEventListener("hashchange", route);
 
-/* ---------- Cursor: el nombre del proyecto aparece al mover el ratón ---------- */
+/* =========================================================
+   CURSOR — nombre del proyecto (Home) / miniatura (Works)
+   ========================================================= */
 const cursor = $("cursor");
-let mx = 0, my = 0, cx = 0, cy = 0, idle = null, hoverIdx = null;
+let mx = 0, my = 0, cx = 0, cy = 0, px = 0, py = 0, idle = null;
 
-function cursorProject() {
-  if (body.dataset.view === "home") return current;
-  if (body.dataset.view === "works" && hoverIdx !== null) return hoverIdx;
-  return null;
-}
 function updateCursorText() {
-  const i = cursorProject();
-  if (i === null || i < 0) { body.classList.remove("cursor-on"); return false; }
-  const p = PROJECTS[i];
+  const p = PROJECTS[current];
+  if (body.dataset.view !== "home" || !p) { body.classList.remove("cursor-on"); return false; }
   if ($("cursorName").textContent !== p.titulo) {
     $("cursorName").textContent = p.titulo;
     cursor.classList.remove("pop"); void cursor.offsetWidth; cursor.classList.add("pop");
   }
-  $("cursorSub").hidden = !youtubeId(p.youtube);
+  $("cursorSub").hidden = false;
   return true;
 }
 window.addEventListener("pointermove", (e) => {
@@ -240,12 +375,14 @@ window.addEventListener("pointermove", (e) => {
   if (!updateCursorText()) return;
   body.classList.add("cursor-on");
   clearTimeout(idle);
-  idle = setTimeout(() => body.classList.remove("cursor-on"), 1400);   // se esconde al parar
+  idle = setTimeout(() => body.classList.remove("cursor-on"), 1400);
 });
-document.documentElement.addEventListener("pointerleave", () => body.classList.remove("cursor-on"));
-(function loop() {   // sigue al ratón con un poco de retraso
+document.documentElement.addEventListener("pointerleave", () => body.classList.remove("cursor-on", "preview-on"));
+(function loop() {
   cx += (mx - cx) * 0.16; cy += (my - cy) * 0.16;
+  px += (mx - px) * 0.12; py += (my - py) * 0.12;
   cursor.style.transform = `translate(${cx + 18}px, ${cy + 14}px)`;
+  preview.style.transform = `translate(${px + 24}px, ${py - 90}px)`;
   requestAnimationFrame(loop);
 })();
 

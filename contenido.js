@@ -34,20 +34,67 @@ window.CONTENIDO = {
   servicios: ["Dirección Creativa", "Fotografía", "Vídeo"],
   clientes: ["Sonorama", "Niños Bravos", "La Milagrosa", ""],
 
+  // ---------- Works ----------
+  worksIntro: "Una selección de proyectos de dirección creativa, vídeo y foto.",
+
   // ---------- Proyectos ----------
-  // video:   clip corto de fondo, p. ej. "media/holo.mp4" (déjalo "" para usar el color)
-  // youtube: enlace al vídeo completo (opcional). Se abre al hacer clic.
-  // color:   color de fondo provisional mientras no haya vídeo.
+  // Campos de cada proyecto (solo titulo es obligatorio; lo que dejes vacío no se muestra):
+  //   titulo, cliente, año
+  //   rol:         qué hiciste tú, p. ej. "Dirección creativa · Realización"
+  //   formato:     p. ej. "Videoclip", "Campaña", "Aftermovie"
+  //   video:       clip corto de fondo, p. ej. "media/holo.mp4"
+  //   youtube:     enlace al vídeo completo (sale el botón "Ver vídeo completo")
+  //   descripcion: uno o varios párrafos entre corchetes ["Párrafo 1", "Párrafo 2"]
+  //   creditos:    lista "Puesto: Nombre", p. ej. ["Dirección: Santi García", "Música: Siloé"]
+  //   fotos:       lista de imágenes, p. ej. ["media/holo-1.jpg", "media/holo-2.jpg"]
+  //   color:       color provisional mientras no haya vídeo ni fotos
   proyectos: [
-    { titulo: "Holo",         cliente: "Holo Labs",      año: 2026, video: "", youtube: "", color: "#3E5F9E" },
-    { titulo: "Neural",       cliente: "Neural Systems", año: 2026, video: "", youtube: "", color: "#13308F" },
-    { titulo: "Flux",         cliente: "Flux Mobility",  año: 2025, video: "", youtube: "", color: "#4A6FB8" },
-    { titulo: "Ghost",        cliente: "Ghost Records",  año: 2025, video: "", youtube: "", color: "#2B2B33" },
-    { titulo: "Pulse",        cliente: "Pulse Festival", año: 2025, video: "", youtube: "", color: "#0B5FA8" },
-    { titulo: "Zero Latency", cliente: "ZL Studio",      año: 2024, video: "", youtube: "", color: "#12809F" },
-    { titulo: "Prism",        cliente: "Prism × Signal", año: 2024, video: "", youtube: "", color: "#4636B8" },
-    { titulo: "Signal",       cliente: "Signal Telecom", año: 2023, video: "", youtube: "", color: "#0A1F7A" },
-    { titulo: "Void",         cliente: "Void Magazine",  año: 2023, video: "", youtube: "", color: "#17171B" },
-    { titulo: "Photon",       cliente: "Photon Energy",  año: 2022, video: "", youtube: "", color: "#6A86C4" },
+    {
+      titulo: "Holo", cliente: "Holo Labs", año: 2026,
+      rol: "Dirección creativa · Realización", formato: "Campaña",
+      video: "", youtube: "",
+      descripcion: [
+        "Aquí va la historia del proyecto: cuál era el reto, qué idea propusiste y cómo se resolvió.",
+        "Un segundo párrafo opcional para el proceso, el rodaje o el resultado.",
+      ],
+      creditos: ["Dirección: Santi García", "Producción: Nombre", "Música: Nombre"],
+      fotos: ["#2A3F6E", "#13308F", "#4A6FB8"],
+      color: "#3E5F9E",
+    },
+    {
+      titulo: "Neural", cliente: "Neural Systems", año: 2026,
+      rol: "Dirección · Edición", formato: "Videoclip",
+      video: "", youtube: "",
+      descripcion: ["Breve descripción del proyecto."],
+      creditos: ["Dirección: Santi García"],
+      fotos: [],
+      color: "#13308F",
+    },
+    { titulo: "Flux",         cliente: "Flux Mobility",  año: 2025, rol: "Fotografía",          formato: "Campaña",    video: "", youtube: "", color: "#4A6FB8" },
+    { titulo: "Ghost",        cliente: "Ghost Records",  año: 2025, rol: "Dirección creativa",  formato: "Videoclip",  video: "", youtube: "", color: "#2B2B33" },
+    { titulo: "Pulse",        cliente: "Pulse Festival", año: 2025, rol: "Vídeo · Edición",     formato: "Aftermovie", video: "", youtube: "", color: "#0B5FA8" },
+    { titulo: "Zero Latency", cliente: "ZL Studio",      año: 2024, rol: "Dirección",           formato: "Spot",       video: "", youtube: "", color: "#12809F" },
+    { titulo: "Prism",        cliente: "Prism × Signal", año: 2024, rol: "Dirección creativa",  formato: "Campaña",    video: "", youtube: "", color: "#4636B8" },
+    { titulo: "Signal",       cliente: "Signal Telecom", año: 2023, rol: "Fotografía",          formato: "Editorial",  video: "", youtube: "", color: "#0A1F7A" },
+    { titulo: "Void",         cliente: "Void Magazine",  año: 2023, rol: "Fotografía",          formato: "Editorial",  video: "", youtube: "", color: "#17171B" },
+    { titulo: "Photon",       cliente: "Photon Energy",  año: 2022, rol: "Dirección",           formato: "Spot",       video: "", youtube: "", color: "#6A86C4" },
+  ],
+
+  // ---------- Lab ----------
+  labIntro: "Pruebas, proyectos personales y cosas que hago por el gusto de hacerlas.",
+  // Campos de cada pieza:
+  //   titulo, tipo (p. ej. "Foto", "Experimento", "Fanzine"), año
+  //   media:  imagen o vídeo, p. ej. "media/lab-01.jpg" o "media/lab-02.mp4"
+  //   tamaño: "grande", "mediano" o "pequeño"
+  //   texto:  descripción corta (sale al abrirla)
+  //   enlace: opcional, p. ej. a Instagram o Behance
+  //   color:  provisional mientras no haya media
+  lab: [
+    { titulo: "Cromos",          tipo: "Experimento", año: 2026, tamaño: "grande",  media: "", texto: "Descripción corta de la pieza.", enlace: "", color: "#1F3B7A" },
+    { titulo: "Noches de gira",  tipo: "Foto",        año: 2026, tamaño: "mediano", media: "", texto: "", enlace: "", color: "#2B2B33" },
+    { titulo: "Fanzine A5",      tipo: "Editorial",   año: 2025, tamaño: "pequeño", media: "", texto: "", enlace: "", color: "#4A6FB8" },
+    { titulo: "Loops",           tipo: "Motion",      año: 2025, tamaño: "mediano", media: "", texto: "", enlace: "", color: "#0B5FA8" },
+    { titulo: "Retratos 35 mm",  tipo: "Foto",        año: 2025, tamaño: "mediano", media: "", texto: "", enlace: "", color: "#6A86C4" },
+    { titulo: "Pruebas de luz",  tipo: "Experimento", año: 2024, tamaño: "grande",  media: "", texto: "", enlace: "", color: "#12809F" },
   ],
 };

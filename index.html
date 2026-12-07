@@ -20,6 +20,7 @@
     <nav class="corner corner--tr nav" aria-label="Principal">
       <a href="#home" data-view="home"><span>Home</span></a>
       <a href="#works" data-view="works"><span>Works</span></a>
+      <a href="#lab" data-view="lab"><span>Lab</span></a>
       <a href="#info" data-view="info"><span>Info</span></a>
       <a href="#contacto" data-view="contacto"><span>Contacto</span></a>
     </nav>
@@ -37,7 +38,34 @@
 
     <!-- WORKS -->
     <section class="view view--works" aria-label="Todos los proyectos">
-      <ul class="grid" id="grid"></ul>
+      <header class="sec-head">
+        <h2 class="sec-head__title">Works <sup id="worksCount"></sup></h2>
+        <p class="sec-head__intro" id="worksIntro"></p>
+      </header>
+      <div class="rows-head">
+        <span>Nº</span><span>Proyecto</span><span>Cliente</span><span>Rol</span><span>Año</span>
+      </div>
+      <nav class="rows" id="rows" aria-label="Proyectos"></nav>
+    </section>
+
+    <!-- FICHA DE PROYECTO (#works/nombre) -->
+    <section class="view view--case" aria-label="Proyecto">
+      <div class="case" id="caseScroll">
+        <div class="case__bar">
+          <a href="#works" class="case__back">← Works</a>
+          <span id="caseCount"></span>
+        </div>
+        <article id="caseBody"></article>
+      </div>
+    </section>
+
+    <!-- LAB -->
+    <section class="view view--lab" aria-label="Lab">
+      <header class="sec-head">
+        <h2 class="sec-head__title">Lab</h2>
+        <p class="sec-head__intro" id="labIntro"></p>
+      </header>
+      <div class="lab-grid" id="labGrid"></div>
     </section>
 
     <!-- INFO -->
@@ -88,13 +116,30 @@
     </section>
   </div>
 
+  <!-- Ampliación de una pieza del Lab -->
+  <div class="labbox" id="labBox" hidden>
+    <button class="player__close" id="labBoxClose" aria-label="Cerrar">Cerrar ✕</button>
+    <div class="labbox__inner">
+      <div class="labbox__media" id="labBoxMedia"></div>
+      <div class="labbox__info">
+        <p class="labbox__meta" id="labBoxMeta"></p>
+        <h3 class="labbox__title" id="labBoxTitle"></h3>
+        <p class="labbox__text" id="labBoxText"></p>
+        <a class="labbox__link" id="labBoxLink" target="_blank" rel="noopener">Ver más ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Miniatura que sigue al ratón en Works -->
+  <div class="preview" id="preview" aria-hidden="true"></div>
+
   <!-- Reproductor del vídeo completo (YouTube) -->
   <div class="player" id="player" hidden>
     <button class="player__close" id="playerClose" aria-label="Cerrar">Cerrar ✕</button>
     <div class="player__box" id="playerBox"></div>
   </div>
 
-  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__name" id="cursorName"></span><span class="cursor__sub" id="cursorSub"><i class="dot"></i>Ver vídeo</span></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__name" id="cursorName"></span><span class="cursor__sub" id="cursorSub"><i class="dot"></i>Ver proyecto</span></div>
 
   <script src="contenido.js"></script>
   <script src="script.js"></script>
