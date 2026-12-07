@@ -2,7 +2,16 @@
    Lógica de la web. Para cambiar textos o proyectos,
    edita contenido.js (no hace falta tocar este archivo).
    ========================================================= */
-const C = window.CONTENIDO;
+/* Valores por defecto: si falta algún campo en contenido.js, la web sigue funcionando */
+const C = Object.assign({
+  logo: "", frase: "", presentacion: "", email: "", instagram: "#", linkedin: "#",
+  servicios: [], clientes: [], proyectos: [],
+  contactoTitulo: "Cuéntame tu proyecto",
+  contactoIntro: "Te respondo en menos de 48 horas.",
+  tiposProyecto: ["Identidad", "Web / digital", "Motion", "Dirección de arte", "Otro"],
+  presupuestos: [],   // si no hay presupuestos, esa pregunta no se muestra
+  mensajeEnviado: "¡Gracias! Lo he recibido y te escribo muy pronto.",
+}, window.CONTENIDO || {});
 const PROJECTS = C.proyectos;
 const $ = (id) => document.getElementById(id);
 const body = document.body;
@@ -20,7 +29,7 @@ $("emailTxt2").textContent = C.email;
 document.querySelectorAll(".js-mail").forEach((a) => (a.href = "mailto:" + C.email));
 $("ig").href = C.instagram;
 $("li").href = C.linkedin;
-const fillList = (id, items) => items.forEach((t) => {
+const fillList = (id, items) => (items || []).filter(Boolean).forEach((t) => {
   const li = document.createElement("li"); li.textContent = t; $(id).appendChild(li);
 });
 fillList("servicios", C.servicios);
@@ -164,13 +173,17 @@ $("player").addEventListener("click", (e) => { if (e.target === $("player")) clo
 /* ---------- Formulario de contacto (Netlify Forms) ---------- */
 $("contactoTitulo").textContent = C.contactoTitulo;
 $("contactoIntro").textContent = C.contactoIntro;
-const chips = (id, name, items) => items.forEach((t, k) => {
+const chips = (id, name, items) => {
+  items = (items || []).filter(Boolean);
+  if (!items.length) { $(id).closest("fieldset").hidden = true; return; }   // sin opciones → se oculta la pregunta
+  items.forEach((t, k) => {
   const l = document.createElement("label"); l.className = "chip";
   const i = Object.assign(document.createElement("input"), { type: "radio", name, value: t });
   if (k === 0 && name === "tipo") i.required = true;
   const sp = document.createElement("span"); sp.textContent = t;
   l.append(i, sp); $(id).appendChild(l);
-});
+  });
+};
 chips("chipsTipo", "tipo", C.tiposProyecto);
 chips("chipsPresupuesto", "presupuesto", C.presupuestos);
 
