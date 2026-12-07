@@ -13,27 +13,26 @@
 window.CONTENIDO = {
 
   // ---------- General ----------
-  tituloPestana: "Santi Studio",
-  descripcionGoogle: "Estudio de diseño independiente: identidad, digital y motion.",
-  logo: "Santi Studio",
-  frase: "Estudio independiente de identidad, digital y motion.",
+  tituloPestana: "Santi García",
+  descripcionGoogle: "Director Creativo & filmmaker",
+  logo: "Santi García",
+  frase: "Director Creativo & filmmaker",
 
   // ---------- Contacto ----------
-  email: "hola@tudominio.com",
-  instagram: "https://instagram.com/tuusuario",
-  linkedin: "https://linkedin.com/in/tuusuario",
+  email: "santigarphoto@gmail.com",
+  instagram: "https://www.instagram.com/8santigar/",
+  linkedin: "https://www.linkedin.com/in/santiago-garc%C3%ADa-arroyo/",
 
   // ---------- Página Contacto (formulario) ----------
   contactoTitulo: "Cuéntame tu proyecto",
   contactoIntro: "Te respondo en menos de 48 horas.",
-  tiposProyecto: ["Identidad", "Web / digital", "Motion", "Dirección de arte", "Otro"],
-  presupuestos: ["< 3.000 €", "3.000–8.000 €", "8.000–15.000 €", "> 15.000 €", "Aún no lo sé"],
+  tiposProyecto: ["Dirección Creativa", "Vídeo", "Foto", "Otro"],
   mensajeEnviado: "¡Gracias! Lo he recibido y te escribo muy pronto.",
 
   // ---------- Página Info ----------
   presentacion: "Santi Studio diseña marcas, productos digitales y piezas de movimiento para clientes que cuidan cada detalle. Trabajo desde Madrid para todo el mundo.",
-  servicios: ["Identidad", "Dirección de arte", "UI / UX", "Motion"],
-  clientes: ["Holo", "Neural", "Prism", "Signal"],
+  servicios: ["Dirección Creativa", "Fotografía", "Vídeo"],
+  clientes: ["Sonorama", "Niños Bravos", "La Milagrosa", ""],
 
   // ---------- Proyectos ----------
   // video:   clip corto de fondo, p. ej. "media/holo.mp4" (déjalo "" para usar el color)
