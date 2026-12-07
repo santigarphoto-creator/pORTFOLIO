@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Los textos se rellenan desde contenido.js -->
+  <title>Portfolio</title>
+  <meta name="description" content="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-view="home">
+  <div class="frame">
+    <div class="media" id="media" aria-hidden="true"></div>
+
+    <a href="#home" class="corner corner--tl logo"><span id="logo"></span><sup>®</sup></a>
+
+    <nav class="corner corner--tr nav" aria-label="Principal">
+      <a href="#home" data-view="home"><span>Home</span></a>
+      <a href="#works" data-view="works"><span>Works</span></a>
+      <a href="#info" data-view="info"><span>Info</span></a>
+      <a href="#" class="js-mail"><span>Contacto</span></a>
+    </nav>
+
+    <p class="corner corner--bl tagline" id="frase"></p>
+
+    <div class="corner corner--br progress" id="progress" aria-hidden="true"></div>
+
+    <!-- HOME -->
+    <section class="view view--home" aria-label="Proyecto destacado">
+      <div class="knock"><h1 class="knock__title" id="hTitle"></h1></div>
+      <div class="home-meta"><span id="hClient"></span><span id="hYear"></span></div>
+      <p class="counter"><b id="hNum"></b> / <span id="hTotal"></span> — Scroll</p>
+    </section>
+
+    <!-- WORKS -->
+    <section class="view view--works" aria-label="Todos los proyectos">
+      <ul class="grid" id="grid"></ul>
+    </section>
+
+    <!-- INFO -->
+    <section class="view view--info" aria-label="Información">
+      <div class="info">
+        <p class="info__lead" id="presentacion"></p>
+        <div class="info__cols">
+          <div><h2>Servicios</h2><ul id="servicios"></ul></div>
+          <div><h2>Clientes</h2><ul id="clientes"></ul></div>
+          <div><h2>Contacto</h2><ul>
+            <li><a href="#" class="js-mail" id="emailTxt"></a></li>
+            <li><a href="#" id="ig" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="#" id="li" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Reproductor del vídeo completo (YouTube) -->
+  <div class="player" id="player" hidden>
+    <button class="player__close" id="playerClose" aria-label="Cerrar">Cerrar ✕</button>
+    <div class="player__box" id="playerBox"></div>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><i class="dot"></i><span>Ver vídeo</span></div>
+
+  <script src="contenido.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
