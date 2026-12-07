@@ -30,9 +30,9 @@ window.CONTENIDO = {
   mensajeEnviado: "¡Gracias! Lo he recibido y te escribo muy pronto.",
 
   // ---------- Página Info ----------
-  presentacion: "Santi Studio diseña marcas, productos digitales y piezas de movimiento para clientes que cuidan cada detalle. Trabajo desde Madrid para todo el mundo.",
+  presentacion: "Hola, soy Santi García, igual nos conocemos o igual no, dedico mi tiempo a tratar de encontrar formas creativas de contar lo ordinario, espero que te guste lo que ves.",
   servicios: ["Dirección Creativa", "Fotografía", "Vídeo"],
-  clientes: ["Sonorama", "Niños Bravos", "La Milagrosa", ""],
+  clientes: ["Sonorama", "Niños Bravos", "La Milagrosa", "Siloé", "Javypablo", "Mr.Kilombo"],
 
   // ---------- Works ----------
   worksIntro: "Una selección de proyectos de dirección creativa, vídeo y foto.",
@@ -50,14 +50,14 @@ window.CONTENIDO = {
   //   color:       color provisional mientras no haya vídeo ni fotos
   proyectos: [
     {
-      titulo: "Holo", cliente: "Holo Labs", año: 2026,
-      rol: "Dirección creativa · Realización", formato: "Campaña",
-      video: "", youtube: "",
+      titulo: "Sonorama", cliente: "Sonorama Riebera", año: 2026,
+      rol: "Dirección creativa · Grabación · Edición", formato: "Festival",
+      video: "", youtube: "https://www.youtube.com/watch?v=y5hn5YL9OI0",
       descripcion: [
         "Aquí va la historia del proyecto: cuál era el reto, qué idea propusiste y cómo se resolvió.",
         "Un segundo párrafo opcional para el proceso, el rodaje o el resultado.",
       ],
-      creditos: ["Dirección: Santi García", "Producción: Nombre", "Música: Nombre"],
+      creditos: ["Dirección: Santi García", "Grabación: Luissupertramp, Ana Scast, Patricia Ruiz y Santi García", "Edición: Patricia Ruiz y Santi García", "Producción: Lola Navalón (Agencia Witis)"],
       fotos: ["#2A3F6E", "#13308F", "#4A6FB8"],
       color: "#3E5F9E",
     },
