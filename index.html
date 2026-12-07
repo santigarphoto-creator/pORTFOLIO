@@ -21,7 +21,7 @@
       <a href="#home" data-view="home"><span>Home</span></a>
       <a href="#works" data-view="works"><span>Works</span></a>
       <a href="#info" data-view="info"><span>Info</span></a>
-      <a href="#" class="js-mail"><span>Contacto</span></a>
+      <a href="#contacto" data-view="contacto"><span>Contacto</span></a>
     </nav>
 
     <p class="corner corner--bl tagline" id="frase"></p>
@@ -55,6 +55,37 @@
         </div>
       </div>
     </section>
+
+    <!-- CONTACTO: formulario (Netlify Forms lo detecta solo al publicar) -->
+    <section class="view view--contacto" aria-label="Contacto">
+      <div class="contact">
+        <h2 class="contact__title" id="contactoTitulo"></h2>
+        <p class="contact__intro" id="contactoIntro"></p>
+
+        <form class="form" id="form" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contacto" />
+          <p class="form__hp"><label>No rellenar: <input name="bot-field" /></label></p>
+
+          <div class="form__row">
+            <label class="field"><span>Nombre</span><input name="nombre" required autocomplete="name" /></label>
+            <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
+          </div>
+          <label class="field"><span>Empresa (opcional)</span><input name="empresa" autocomplete="organization" /></label>
+
+          <fieldset class="chips"><legend>Tipo de proyecto</legend><div id="chipsTipo"></div></fieldset>
+          <fieldset class="chips"><legend>Presupuesto</legend><div id="chipsPresupuesto"></div></fieldset>
+
+          <label class="field"><span>Cuéntame un poco más</span><textarea name="mensaje" rows="3" required></textarea></label>
+
+          <div class="form__foot">
+            <button type="submit" class="form__send">Enviar <span>→</span></button>
+            <p class="form__status" id="formStatus" role="status"></p>
+          </div>
+        </form>
+
+        <p class="contact__alt">¿Prefieres escribir directamente? <a href="#" class="js-mail" id="emailTxt2"></a></p>
+      </div>
+    </section>
   </div>
 
   <!-- Reproductor del vídeo completo (YouTube) -->
@@ -63,7 +94,7 @@
     <div class="player__box" id="playerBox"></div>
   </div>
 
-  <div class="cursor" id="cursor" aria-hidden="true"><i class="dot"></i><span>Ver vídeo</span></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__name" id="cursorName"></span><span class="cursor__sub" id="cursorSub"><i class="dot"></i>Ver vídeo</span></div>
 
   <script src="contenido.js"></script>
   <script src="script.js"></script>

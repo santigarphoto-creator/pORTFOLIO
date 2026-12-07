@@ -23,6 +23,13 @@ window.CONTENIDO = {
   instagram: "https://instagram.com/tuusuario",
   linkedin: "https://linkedin.com/in/tuusuario",
 
+  // ---------- Página Contacto (formulario) ----------
+  contactoTitulo: "Cuéntame tu proyecto",
+  contactoIntro: "Te respondo en menos de 48 horas.",
+  tiposProyecto: ["Identidad", "Web / digital", "Motion", "Dirección de arte", "Otro"],
+  presupuestos: ["< 3.000 €", "3.000–8.000 €", "8.000–15.000 €", "> 15.000 €", "Aún no lo sé"],
+  mensajeEnviado: "¡Gracias! Lo he recibido y te escribo muy pronto.",
+
   // ---------- Página Info ----------
   presentacion: "Santi Studio diseña marcas, productos digitales y piezas de movimiento para clientes que cuidan cada detalle. Trabajo desde Madrid para todo el mundo.",
   servicios: ["Identidad", "Dirección de arte", "UI / UX", "Motion"],
