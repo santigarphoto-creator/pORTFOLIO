@@ -35,7 +35,10 @@ const isVideo = (s) => /\.(mp4|webm|mov)$/i.test(s || "");
 /* Crea un vídeo, imagen o color según lo que haya */
 function mediaNode(src, color, { autoplay = false } = {}) {
   if (src && isVideo(src)) {
-    const v = Object.assign(document.createElement("video"), { src, muted: true, loop: true, playsInline: true, preload: "metadata", autoplay });
+    // la imagen fija (mismo nombre .jpg) se ve al instante mientras carga el vídeo
+    const poster = src.replace(/\.(mp4|webm|mov)$/i, ".jpg");
+    const v = Object.assign(document.createElement("video"), { src, poster, muted: true, loop: true, playsInline: true, preload: "metadata", autoplay });
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", "");   // necesario en iPhone para que se reproduzca solo
     return v;
   }
   if (src && !isColor(src)) return Object.assign(document.createElement("img"), { src, alt: "", loading: "lazy", decoding: "async" });
@@ -92,8 +95,8 @@ function setHome(i) {
   if (!p) return;
   showMedia(i);
   swap($("hNum"), pad(i + 1));
-  swap($("hClient"), p.cliente || "");
-  swap($("hTitle"), p.titulo);
+  swap($("hTitle"), p.cliente || p.titulo);        // en grande: el cliente
+  swap($("hClient"), p.cliente ? p.titulo : "");   // debajo, en pequeño: el proyecto y el año
   fitTitle();
   swap($("hYear"), p.año || "");
   bars.forEach((b, k) => b.classList.toggle("is-on", k === i));
@@ -104,9 +107,9 @@ function fitTitle() {
   const t = $("hTitle"), frame = document.querySelector(".frame");
   t.style.fontSize = "100px";
   const w = (t.firstElementChild || t).getBoundingClientRect().width || 1;
-  const size = Math.min((frame.clientWidth * 0.92 / w) * 100, frame.clientHeight * 0.42);
+  const size = Math.min((frame.clientWidth * 0.92 / w) * 100, frame.clientHeight * 0.32);
   t.style.fontSize = size + "px";
-  document.querySelector(".home-meta").style.top = `calc(50% + ${size * 0.42 + 18}px)`;
+  document.querySelector(".home-meta").style.top = `calc(50% + ${size * 0.5 + 12}px)`;
 }
 window.addEventListener("resize", fitTitle);
 document.fonts && document.fonts.ready.then(fitTitle);

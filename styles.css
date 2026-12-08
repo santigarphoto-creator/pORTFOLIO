@@ -49,7 +49,8 @@ body:not([data-view="home"]) .frame { background: var(--page); color: var(--ink-
 .layer.is-leaving { clip-path: inset(0 0 0 0); z-index: 0; }
 .layer img, .layer video { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* oscurecido suave abajo para que se lean los textos */
-.layer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.45), transparent 35%); }
+/* oscurecido suave para que el texto se lea sobre cualquier vídeo */
+.layer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.28), rgba(0,0,0,.12) 40%, rgba(0,0,0,.45)); }
 
 body:not([data-view="home"]) .media { opacity: 0; }
 
@@ -86,15 +87,15 @@ body[data-view="case"] .view--case,
 body[data-view="info"] .view--info,
 body[data-view="contacto"] .view--contacto { opacity: 1; visibility: visible; transition-delay: .15s, 0s; }
 
-/* Home — título gigante con el vídeo dentro de las letras */
+/* Home — vídeo a pantalla completa, cliente en grande por encima */
 .knock {
   position: absolute; inset: 0; z-index: 2;
-  background: #000; mix-blend-mode: multiply;   /* lo blanco deja ver el vídeo, lo negro lo tapa */
   display: grid; place-items: center;
   transition: opacity .7s var(--ease-out);
 }
 .knock__title {
-  color: #fff; font-weight: 600; letter-spacing: -.065em; line-height: .78;
+  color: #fff; font-weight: 600; letter-spacing: -.065em; line-height: 1;
+  padding-top: .04em;   /* deja sitio a tildes y eñes */
   white-space: nowrap; padding-right: .04em;
   font-size: 18vw;  /* script.js lo ajusta para que quepa */
 }
@@ -102,7 +103,7 @@ body[data-view="contacto"] .view--contacto { opacity: 1; visibility: visible; tr
 
 .home-meta {
   position: absolute; left: 50%; top: calc(50% + 11vw); transform: translateX(-50%);
-  display: flex; gap: 22px; z-index: 3; font-size: 10px; pointer-events: none;
+  display: flex; gap: 22px; z-index: 3; font-size: 11px; letter-spacing: .06em; pointer-events: none;
   transition: opacity .5s var(--ease-out);
 }
 .home-meta > span { overflow: hidden; display: inline-block; }
