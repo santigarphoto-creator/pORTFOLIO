@@ -118,6 +118,9 @@ let locked = false;
 function step(dir) {
   if (locked || body.dataset.view !== "home" || !$("player").hidden || !PROJECTS.length) return;
   locked = true;
+  const d = dir > 0 ? "next" : "prev";            // dirección del scroll: abajo → el siguiente sube
+  $("media").dataset.dir = d;
+  document.querySelector(".view--home").dataset.dir = d;
   setHome((current + dir + PROJECTS.length) % PROJECTS.length);
   setTimeout(() => (locked = false), 1100);
 }
@@ -229,6 +232,30 @@ function renderCase(i) {
     box.appendChild(txt);
   }
 
+  // Behind the scenes: fotos del rodaje hechas con el móvil (debajo de la descripción)
+  const bts = list(p.bts).map((b) => (typeof b === "string" ? { src: b } : b)).filter((b) => b.src);
+  if (bts.length) {
+    const sec = el("section", "case__bts");
+    const hd = el("h3"); hd.append("Behind the scenes ", el("sup", null, `(${pad(bts.length)})`));
+    const grid = el("div", "bts-grid");
+    bts.forEach((b, k) => {
+      const fig = el("figure", "bts");
+      const img = el("div", "bts__img"); img.appendChild(mediaNode(b.src, p.color));
+      const cap = el("figcaption"); cap.append(el("span", null, pad(k + 1)), el("span", null, b.texto || ""));
+      fig.append(img, cap);
+      fig.addEventListener("click", () => openBox({ media: b.src, color: p.color, titulo: p.titulo, meta: `Behind the scenes — ${pad(k + 1)}/${pad(bts.length)}`, texto: b.texto, bts: true }));
+      grid.appendChild(fig);
+    });
+    sec.append(hd, grid);
+    box.appendChild(sec);
+    // en móvil (sin ratón) se enfoca la foto que está en el centro de la pantalla
+    if (window.matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => en.target.classList.toggle("is-focus", en.isIntersecting)),
+        { root: $("caseScroll"), rootMargin: "-40% 0px -40% 0px" });
+      grid.querySelectorAll(".bts").forEach((f) => io.observe(f));
+    }
+  }
+
   // Galería
   if (list(p.fotos).length) {
     const g = el("div", "case__gallery");
@@ -265,12 +292,14 @@ LAB.forEach((x, i) => {
 });
 if (!LAB.length) $("labGrid").appendChild(el("p", "lab-empty", "Próximamente."));
 
-function openLab(i) {
-  const x = LAB[i];
+function openLab(i) { openBox(LAB[i]); }
+/* Ampliación genérica (piezas del Lab y fotos de behind the scenes) */
+function openBox(x) {
   const m = $("labBoxMedia"); m.replaceChildren(mediaNode(x.media, x.color, { autoplay: true }));
   const v = m.querySelector("video"); if (v) { v.controls = true; v.muted = false; v.play().catch(() => {}); }
+  $("labBox").classList.toggle("is-bts", !!x.bts);
   $("labBoxTitle").textContent = x.titulo;
-  $("labBoxMeta").textContent = [x.tipo, x.año].filter(Boolean).join(" · ");
+  $("labBoxMeta").textContent = x.meta || [x.tipo, x.año].filter(Boolean).join(" · ");
   $("labBoxText").textContent = x.texto || "";
   const a = $("labBoxLink");
   a.hidden = !x.enlace; if (x.enlace) a.href = x.enlace;

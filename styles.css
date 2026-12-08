@@ -42,11 +42,16 @@ body:not([data-view="home"]) .frame { background: var(--page); color: var(--ink-
 .media { position: absolute; inset: 0; z-index: -1; }
 .layer {
   position: absolute; inset: 0;
-  clip-path: inset(0 0 0 100%);
-  transition: clip-path 1.1s var(--ease);
+  clip-path: inset(100% 0 0 0);          /* oculto: el siguiente entra desde abajo */
+  transition: none;
 }
-.layer.is-active { clip-path: inset(0 0 0 0); z-index: 1; }
-.layer.is-leaving { clip-path: inset(0 0 0 0); z-index: 0; }
+.media[data-dir="prev"] .layer { clip-path: inset(0 0 100% 0); }   /* hacia atrás: entra desde arriba */
+.layer.is-active, .media[data-dir="prev"] .layer.is-active { clip-path: inset(0 0 0 0); z-index: 1; transition: clip-path 1.1s var(--ease); }
+.layer.is-leaving, .media[data-dir="prev"] .layer.is-leaving { clip-path: inset(0 0 0 0); z-index: 0; }
+/* el vídeo que sale se desplaza un poco en la misma dirección (efecto de scroll) */
+.layer > * { transition: transform 1.1s var(--ease); }
+.layer.is-leaving > * { transform: translateY(-12%); }
+.media[data-dir="prev"] .layer.is-leaving > * { transform: translateY(12%); }
 .layer img, .layer video { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* oscurecido suave abajo para que se lean los textos */
 /* oscurecido suave para que el texto se lea sobre cualquier vídeo */
@@ -109,6 +114,8 @@ body[data-view="contacto"] .view--contacto { opacity: 1; visibility: visible; tr
 .home-meta > span { overflow: hidden; display: inline-block; }
 .home-meta .swap, .knock__title .swap { display: inline-block; animation: swap .9s var(--ease-out) both; }
 @keyframes swap { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes swap-down { from { transform: translateY(-105%); } to { transform: none; } }
+.view--home[data-dir="prev"] .swap { animation-name: swap-down; }
 .knock__title { overflow: hidden; }
 .counter { position: absolute; left: 50%; bottom: var(--edge); transform: translateX(-50%); font-size: 10px; z-index: 3; }
 .counter b { font-weight: 500; color: var(--accent); }
@@ -324,3 +331,37 @@ body.preview-on[data-view="works"] .preview { opacity: 1; scale: 1; }
   opacity: 0; transition: opacity .4s;
 }
 body:not([data-view="home"]) .frame::before { opacity: 1; }
+
+/* =========================================================
+   BEHIND THE SCENES — tira de fotos desenfocadas; se enfocan al pasar el ratón
+   ========================================================= */
+.case__bts { margin-bottom: 90px; }
+.case__bts h3 { font-size: 10px; font-weight: 500; margin-bottom: 18px; }
+.case__bts h3 sup { font-size: 1em; vertical-align: baseline; opacity: .55; font-weight: 400; }
+/* ordenador: tira horizontal (si hay muchas, se desliza) */
+.bts-grid {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(190px, 1fr); gap: 10px;
+  overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.bts-grid::-webkit-scrollbar { display: none; }
+.bts { cursor: pointer; min-width: 0; }
+.bts__img { aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; background: #cfcdd1; }
+.bts__img > * {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: blur(16px) saturate(.85) brightness(.95); transform: scale(1.15);   /* el zoom esconde los bordes del desenfoque */
+  transition: filter .7s var(--ease-out), transform .9s var(--ease-out);
+}
+.bts:hover .bts__img > *, .bts.is-focus .bts__img > * { filter: none; transform: scale(1); }
+.bts figcaption { display: flex; gap: 12px; margin-top: 10px; font-size: 10px; line-height: 1.35; min-height: 1.35em; }
+.bts figcaption span:first-child { opacity: .45; }
+.bts figcaption span:last-child { opacity: 0; transform: translateY(4px); transition: opacity .4s, transform .4s var(--ease-out); }
+.bts:hover figcaption span:last-child, .bts.is-focus figcaption span:last-child { opacity: 1; transform: none; }
+.labbox.is-bts .labbox__media { aspect-ratio: 3 / 4; max-height: 78vh; justify-self: end; }
+.labbox.is-bts .labbox__inner { grid-template-columns: auto 1fr; }
+/* móvil: tira vertical; se enfoca la foto que pasa por el centro */
+@media (max-width: 800px) {
+  .bts-grid { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: 1fr; gap: 18px; overflow: visible; }
+  .bts__img { aspect-ratio: 4 / 5; }
+  .labbox.is-bts .labbox__inner { grid-template-columns: 1fr; }
+  .labbox.is-bts .labbox__media { justify-self: center; max-height: 60vh; }
+}
