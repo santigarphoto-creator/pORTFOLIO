@@ -47,43 +47,60 @@ window.CONTENIDO = {
   //   descripcion: uno o varios párrafos entre corchetes ["Párrafo 1", "Párrafo 2"]
   //   creditos:    lista "Puesto: Nombre", p. ej. ["Dirección: Santi García", "Música: Siloé"]
   //   fotos:       lista de imágenes, p. ej. ["media/holo-1.jpg", "media/holo-2.jpg"]
+  //   bts:         fotos de móvil del rodaje (behind the scenes), con pie opcional:
+  //                ["media/bts/sonorama-1.jpg", { src: "media/bts/sonorama-2.jpg", texto: "4 a.m., montando el directo" }]
   //   color:       color provisional mientras no haya vídeo ni fotos
   proyectos: [
     {
       titulo: "La Casa", cliente: "Niños Bravos", año: 2026,
-      rol: "", formato: "Videoclip",
-      video: "media/ninos-bravos-la-casa.mp4", youtube: "",
-      descripcion: [], creditos: [], fotos: [],
+      rol: "Director creativo & filmmaker", formato: "Videoclip",
+      video: "media/ninos-bravos-la-casa.mp4", youtube: "https://youtu.be/SLu8hDOxtGg",
+      descripcion: ["Creación del mundo audiovisual de Niños Bravos desde su comienzo, desde la conceptualización de las ideas hasta la ejecución."],
+      creditos: ["Dirección: Santi García"],
+      fotos: [],
+      bts: [],
       color: "#7A5A3E",
     },
     {
       titulo: "Mastica", cliente: "La Milagrosa", año: 2026,
-      rol: "", formato: "Videoclip",
-      video: "media/la-milagrosa-mastica.mp4", youtube: "",
-      descripcion: [], creditos: [], fotos: [],
+      rol: "Dirección y edición", formato: "Videoclip",
+      video: "media/la-milagrosa-mastica.mp4", youtube: "https://www.youtube.com/watch?v=PvvLfOSNbQU",
+      descripcion: ["Dirección de su videoclip «Mastica», focus track de su último disco, «Necesito estímulos»."],
+      creditos: ["Dirección: Santi García", "DOP: Luissupertramp", "Producción: Juan Almansa"],
+      fotos: [],
+      bts: [],
       color: "#0B5FA8",
     },
     {
       titulo: "Sonorama", cliente: "Sonorama Ribera", año: 2026,
-      rol: "Dirección creativa · Grabación · Edición", formato: "Festival",
+      rol: "Dirección, grabación y edición", formato: "Festival",
       video: "media/sonorama-ribera-26.mp4", youtube: "https://www.youtube.com/watch?v=y5hn5YL9OI0",
-      descripcion: [],
-      creditos: ["Dirección: Santi García", "Grabación: Luissupertramp, Ana Scast, Patricia Ruiz y Santi García", "Edición: Patricia Ruiz y Santi García", "Producción: Lola Navalón (Agencia Witis)"],
+      descripcion: [
+        "Dirección del equipo audiovisual oficial de Sonorama Ribera 2026: montaje de piezas en directo durante el festival y aftermovie final.",
+        "Sonorama buscaba transmitir la esencia del festival en sus piezas de vídeo, y llevamos el alma del festival a la imagen.",
+      ],
+      creditos: [
+        "Dirección: Santi García",
+        "Producción: Lola Navalón",
+        "Cámaras: Luissupertramp, Ana Scast, Patricia Ruiz y Santi García",
+        "Edición: Luissupertramp, Ana Scast, Patricia Ruiz y Santi García",
+      ],
       fotos: [],
+      bts: [],
       color: "#8A2A2A",
     },
     {
       titulo: "El Camino", cliente: "Mr. Kilombo", año: 2026,
       rol: "Dirección", formato: "Videoclip",
       video: "media/mr-kilombo-el-camino.mp4", youtube: "",
-      descripcion: [], creditos: [], fotos: [],
+      descripcion: [], creditos: [], fotos: [], bts: [],
       color: "#6B4A2E",
     },
     {
       titulo: "Tan lejos", cliente: "Lola Navalón", año: 2026,
       rol: "", formato: "Videoclip",
       video: "media/lola-navalon-tan-lejos.mp4", youtube: "",
-      descripcion: [], creditos: [], fotos: [],
+      descripcion: [], creditos: [], fotos: [], bts: [],
       color: "#B0705A",
     },
   ],
