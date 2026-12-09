@@ -13,6 +13,7 @@ const C = Object.assign({
   tiposProyecto: ["Dirección creativa", "Vídeo", "Foto", "Otro"],
   presupuestos: [],
   mensajeEnviado: "¡Gracias! Lo he recibido y te escribo muy pronto.",
+  formspree: "",
   worksIntro: "Proyectos seleccionados",
   labIntro: "Pruebas, proyectos personales y cosas que hago por el gusto de hacerlas.",
   lab: [],
@@ -352,13 +353,18 @@ chips("chipsPresupuesto", "presupuesto", C.presupuestos);
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const form = e.target, status = $("formStatus"), btn = form.querySelector("button");
+  const data = new FormData(form);
+
+  // Sin Formspree configurado: abre el correo con el mensaje ya escrito
+  if (!C.formspree) {
+    const cuerpo = [...data.entries()].filter(([k, v]) => !k.startsWith("_") && v).map(([k, v]) => `${k}: ${v}`).join("\n");
+    location.href = `mailto:${C.email}?subject=${encodeURIComponent("Nuevo proyecto")}&body=${encodeURIComponent(cuerpo)}`;
+    return;
+  }
+
   btn.disabled = true; status.textContent = "Enviando…";
   try {
-    const res = await fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(new FormData(form)).toString(),
-    });
+    const res = await fetch(C.formspree, { method: "POST", headers: { Accept: "application/json" }, body: data });
     if (!res.ok) throw new Error(res.status);
     form.reset();
     status.textContent = C.mensajeEnviado;

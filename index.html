@@ -90,9 +90,10 @@
         <h2 class="contact__title" id="contactoTitulo"></h2>
         <p class="contact__intro" id="contactoIntro"></p>
 
-        <form class="form" id="form" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="contacto" />
-          <p class="form__hp"><label>No rellenar: <input name="bot-field" /></label></p>
+        <!-- El envío lo gestiona Formspree (ver "formspree" en contenido.js) -->
+        <form class="form" id="form" name="contacto" method="POST">
+          <input type="hidden" name="_subject" value="Nuevo mensaje desde tu web" />
+          <p class="form__hp"><label>No rellenar: <input name="_gotcha" tabindex="-1" autocomplete="off" /></label></p>
 
           <div class="form__row">
             <label class="field"><span>Nombre</span><input name="nombre" required autocomplete="name" /></label>

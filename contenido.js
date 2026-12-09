@@ -28,6 +28,9 @@ window.CONTENIDO = {
   contactoIntro: "Te respondo en menos de 48 horas.",
   tiposProyecto: ["Dirección Creativa", "Vídeo", "Foto", "Otro"],
   mensajeEnviado: "¡Gracias! Lo he recibido y te escribo muy pronto.",
+  // Dirección de tu formulario en Formspree, p. ej. "https://formspree.io/f/abcdwxyz"
+  // (si lo dejas vacío, el botón Enviar abre tu correo con el mensaje ya escrito)
+  formspree: "",
 
   // ---------- Página Info ----------
   presentacion: "Hola, soy Santi García, igual nos conocemos o igual no, dedico mi tiempo a tratar de encontrar formas creativas de contar lo ordinario, espero que te guste lo que ves.",
