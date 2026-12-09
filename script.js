@@ -89,6 +89,18 @@ function showMedia(i) {
     if (v) k === i ? v.play().catch(() => {}) : v.pause();
   });
   current = i;
+  preloadNeighbours(i);
+}
+
+/* Precarga el vídeo anterior y el siguiente para que al hacer scroll ya estén listos
+   (en móvil solo el siguiente, para no gastar datos) */
+function preloadNeighbours(i) {
+  const n = layers.length; if (!n) return;
+  const wanted = window.matchMedia("(hover: none)").matches ? [i + 1] : [i + 1, i - 1];
+  wanted.forEach((k) => {
+    const v = layers[(k + n) % n]?.querySelector("video");
+    if (v && v.preload !== "auto") { v.preload = "auto"; v.load(); }
+  });
 }
 
 const bars = PROJECTS.map(() => $("progress").appendChild(document.createElement("i")));
