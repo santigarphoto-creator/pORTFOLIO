@@ -38,8 +38,11 @@ function mediaNode(src, color, { autoplay = false } = {}) {
   if (src && isVideo(src)) {
     // la imagen fija (mismo nombre .jpg) se ve al instante mientras carga el vídeo
     const poster = src.replace(/\.(mp4|webm|mov)$/i, ".jpg");
-    const v = Object.assign(document.createElement("video"), { src, poster, muted: true, loop: true, playsInline: true, preload: "metadata", autoplay });
-    v.setAttribute("muted", ""); v.setAttribute("playsinline", "");   // necesario en iPhone para que se reproduzca solo
+    // En iPhone/Android, "muted" y "playsinline" tienen que estar ANTES de poner el vídeo para que se reproduzca solo
+    const v = document.createElement("video");
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.autoplay = autoplay;
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+    v.preload = "metadata"; v.poster = poster; v.src = src;
     return v;
   }
   if (src && !isColor(src)) return Object.assign(document.createElement("img"), { src, alt: "", loading: "lazy", decoding: "async" });
@@ -116,6 +119,7 @@ window.addEventListener("resize", fitTitle);
 document.fonts && document.fonts.ready.then(fitTitle);
 
 let locked = false;
+const STEP_MS = 900;                               // duración de la transición (igual que en styles.css)
 function step(dir) {
   if (locked || body.dataset.view !== "home" || !$("player").hidden || !PROJECTS.length) return;
   locked = true;
@@ -123,9 +127,33 @@ function step(dir) {
   $("media").dataset.dir = d;
   document.querySelector(".view--home").dataset.dir = d;
   setHome((current + dir + PROJECTS.length) % PROJECTS.length);
-  setTimeout(() => (locked = false), 1100);
+  setTimeout(() => (locked = false), STEP_MS);
 }
-window.addEventListener("wheel", (e) => { if (Math.abs(e.deltaY) > 8) step(e.deltaY > 0 ? 1 : -1); }, { passive: true });
+
+/* Rueda / trackpad: un gesto = un proyecto.
+   El trackpad sigue enviando "inercia" durante ~1 s; se ignora hasta que el gesto termina,
+   así no salta dos proyectos ni se queda "pegado". */
+let wheelAcc = 0, wheelIdle = null, gestureUsed = false;
+window.addEventListener("wheel", (e) => {
+  if (body.dataset.view !== "home") return;
+  clearTimeout(wheelIdle);
+  wheelIdle = setTimeout(() => { gestureUsed = false; wheelAcc = 0; }, 160);   // fin del gesto
+  if (gestureUsed) return;
+  wheelAcc += e.deltaY;
+  if (Math.abs(wheelAcc) > 30 && !locked) {
+    step(wheelAcc > 0 ? 1 : -1);
+    gestureUsed = true; wheelAcc = 0;
+  }
+}, { passive: true });
+
+/* Si el móvil bloqueó la reproducción automática (p. ej. en modo ahorro de batería),
+   el vídeo arranca en cuanto la persona toca la pantalla */
+function playActive() {
+  const v = layers[current]?.querySelector("video");
+  if (v && v.paused) v.play().catch(() => {});
+}
+["touchstart", "pointerdown", "keydown"].forEach((ev) => window.addEventListener(ev, playActive, { passive: true }));
+document.addEventListener("visibilitychange", () => { if (!document.hidden) playActive(); });
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") { closePlayer(); closeLab(); }
   if (["ArrowRight", "ArrowDown"].includes(e.key)) step(1);

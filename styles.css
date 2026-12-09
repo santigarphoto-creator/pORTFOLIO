@@ -46,10 +46,14 @@ body:not([data-view="home"]) .frame { background: var(--page); color: var(--ink-
   transition: none;
 }
 .media[data-dir="prev"] .layer { clip-path: inset(0 0 100% 0); }   /* hacia atrás: entra desde arriba */
-.layer.is-active, .media[data-dir="prev"] .layer.is-active { clip-path: inset(0 0 0 0); z-index: 1; transition: clip-path 1.1s var(--ease); }
+.layer.is-active, .media[data-dir="prev"] .layer.is-active { clip-path: inset(0 0 0 0); z-index: 1; transition: clip-path .9s var(--ease); }
+/* solo las capas visibles se preparan para animarse (menos trabajo para el ordenador) */
+.layer.is-active, .layer.is-leaving { will-change: clip-path; }
+.layer:not(.is-active):not(.is-leaving) { visibility: hidden; }
 .layer.is-leaving, .media[data-dir="prev"] .layer.is-leaving { clip-path: inset(0 0 0 0); z-index: 0; }
 /* el vídeo que sale se desplaza un poco en la misma dirección (efecto de scroll) */
-.layer > * { transition: transform 1.1s var(--ease); }
+.layer > * { transition: transform .9s var(--ease); }
+.layer.is-leaving > * { will-change: transform; }
 .layer.is-leaving > * { transform: translateY(-12%); }
 .media[data-dir="prev"] .layer.is-leaving > * { transform: translateY(12%); }
 .layer img, .layer video { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -350,7 +354,9 @@ body:not([data-view="home"]) .frame::before { opacity: 1; }
   width: 100%; height: 100%; object-fit: cover; display: block;
   filter: blur(16px) saturate(.85) brightness(.95); transform: scale(1.15);   /* el zoom esconde los bordes del desenfoque */
   transition: filter .7s var(--ease-out), transform .9s var(--ease-out);
+  will-change: filter, transform;   /* se calcula una vez; el scroll no lo repinta */
 }
+.bts__img { contain: paint; transform: translateZ(0); }
 .bts:hover .bts__img > *, .bts.is-focus .bts__img > * { filter: none; transform: scale(1); }
 .bts figcaption { display: flex; gap: 12px; margin-top: 10px; font-size: 10px; line-height: 1.35; min-height: 1.35em; }
 .bts figcaption span:first-child { opacity: .45; }
