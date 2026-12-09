@@ -32,8 +32,9 @@ window.CONTENIDO = {
   // (si lo dejas vacío, el botón Enviar abre tu correo con el mensaje ya escrito)
   formspree: "https://formspree.io/f/xkjbordb",
 
-  // ---------- Página Info ----------
-  presentacion: "Hola, soy Santi García, igual nos conocemos o igual no, dedico mi tiempo a tratar de encontrar formas creativas de contar lo ordinario, espero que te guste lo que ves.",
+  // ---------- Página About ----------
+  presentacion: "Hola, soy Santi García. Igual nos conocemos o igual no. Dedico mi tiempo a tratar de encontrar formas creativas de contar lo ordinario, espero que te guste lo que ves.",
+  fotoAbout: "media/about.jpg",
   servicios: ["Dirección Creativa", "Fotografía", "Vídeo"],
   clientes: ["Sonorama", "Niños", "La Milagrosa", "Siloé", "Javypablo", "Mr.Kilombo"],
 
@@ -131,7 +132,7 @@ window.CONTENIDO = {
   ],
 
   // ---------- Lab ----------
-  labIntro: "Pruebas, proyectos personales y cosas que hago por el gusto de hacerlas.",
+  labIntro: "Aquí me dedico a experimentar sin pensar en briefings.",
   // Campos de cada pieza:
   //   titulo, tipo (p. ej. "Foto", "Experimento", "Fanzine"), año
   //   media:  imagen o vídeo, p. ej. "media/lab-01.jpg" o "media/lab-02.mp4"
@@ -143,7 +144,7 @@ window.CONTENIDO = {
     {
       titulo: "Un lugar llamado Bamako", tipo: "Fanzine", año: 2026, tamaño: "grande",
       media: "fanzine/p-01.jpg",
-      texto: "",
+      texto: "Proyecto fotográfico de mi viaje por Bamako (Mali) en 2026.",
       // visor: se ven las primeras "libres" páginas; el resto aparece bloqueado
       fanzine: { carpeta: "fanzine", paginas: 44, libres: 6 },
     },

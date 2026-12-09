@@ -65,6 +65,15 @@ $("hTotal").textContent = pad(FEATURED.length);
 $("scrollHint").textContent = window.matchMedia("(hover: none)").matches ? (C.textoScrollMovil || "Desliza entre mis proyectos destacados") : (C.textoScroll || "Scrollea entre mis proyectos destacados");
 $("frase").textContent = C.frase;
 $("presentacion").textContent = C.presentacion;
+if (C.fotoAbout) $("aboutFoto").src = C.fotoAbout; else $("aboutFoto").closest("figure").remove();
+/* La foto de About mide de alto lo mismo que el texto (cuadrada) */
+function sizeAbout() {
+  const fig = document.querySelector(".about__photo"); if (!fig) return;
+  const h = $("presentacion").offsetHeight;
+  if (h) { fig.style.width = h + "px"; fig.style.height = h + "px"; }
+}
+window.addEventListener("resize", sizeAbout);
+document.fonts && document.fonts.ready.then(sizeAbout);
 $("emailTxt").textContent = C.email;
 $("emailTxt2").textContent = C.email;
 document.querySelectorAll(".js-mail").forEach((a) => (a.href = "mailto:" + C.email));
@@ -387,6 +396,7 @@ LAB.forEach((x, i) => {
   const cap = el("div", "lab-item__cap");
   cap.append(el("span", null, x.titulo), el("span", null, [x.tipo, x.año].filter(Boolean).join(" · ")));
   b.append(m, cap);
+  if (x.texto) b.appendChild(el("p", "lab-item__text", x.texto));
   b.addEventListener("pointerenter", () => { const v = m.querySelector("video"); if (v) v.play().catch(() => {}); });
   b.addEventListener("pointerleave", () => { const v = m.querySelector("video"); if (v) v.pause(); });
   if (x.fanzine) {   // fanzine: formato vertical y aviso de páginas abiertas
@@ -397,6 +407,8 @@ LAB.forEach((x, i) => {
   $("labGrid").appendChild(b);
 });
 if (!LAB.length) $("labGrid").appendChild(el("p", "lab-empty", "Próximamente."));
+// Con una sola pieza: el título del Lab a la izquierda y la pieza en grande a la derecha
+document.querySelector(".view--lab").classList.toggle("is-single", LAB.length === 1);
 
 function openLab(i) { openBox(LAB[i]); }
 
@@ -570,13 +582,15 @@ $("form").addEventListener("submit", async (e) => {
    ========================================================= */
 const VIEWS = ["home", "works", "lab", "info", "contacto"];
 function route() {
-  const [view, sub] = (location.hash.replace("#", "") || "home").split("/");
+  let [view, sub] = (location.hash.replace("#", "") || "home").split("/");
+  if (view === "about") view = "info";   // #about y #info llevan a la misma página
   let v = VIEWS.includes(view) ? view : "home";
   if (v === "works" && sub) {
     const i = PROJECTS.findIndex((p) => slug(p.titulo) === sub);
     if (i >= 0) { renderCase(i); v = "case"; }
   }
   body.dataset.view = v;
+  if (v === "info") requestAnimationFrame(sizeAbout);
   body.classList.remove("preview-on", "cursor-on");
   if (v !== "case") $("caseBody").replaceChildren();   // para el vídeo al salir
   document.querySelectorAll(".nav a[data-view]").forEach((a) => a.classList.toggle("is-on", a.dataset.view === (v === "case" ? "works" : v)));

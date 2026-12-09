@@ -459,3 +459,33 @@ body:not([data-view="home"]) .frame::before { opacity: 1; }
 .lab-item__media > .lab-item__badge { width: auto; height: auto; }
 @media (max-width: 800px) { .lab-item--fz { grid-column: span 12; } }
 .lab-item:hover .lab-item__media > .lab-item__badge, .lab-item__media > .lab-item__badge { transform: none; display: inline-block; }
+
+/* Lab con una sola pieza: texto a la izquierda, pieza grande a la derecha */
+.view--lab.is-single { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.view--lab.is-single .sec-head { grid-template-columns: 1fr; position: sticky; top: 0; margin-bottom: 0; }
+.view--lab.is-single .sec-head__intro { justify-self: start; margin-top: 18px; }
+.view--lab.is-single .lab-grid { display: block; }
+.view--lab.is-single .lab-item { width: 100%; }
+.view--lab.is-single .lab-item--fz .lab-item__media { height: min(74vh, 900px); width: auto; aspect-ratio: 419.5 / 595.3; }
+.lab-item__text { font-family: var(--serif); text-transform: none; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.3; max-width: 34ch; margin-top: 2px; }
+.view--lab.is-single .lab-item__cap { width: min(100%, calc(min(74vh, 900px) * 419.5 / 595.3)); }
+@media (max-width: 800px) {
+  .view--lab.is-single { grid-template-columns: 1fr; gap: 28px; }
+  .view--lab.is-single .sec-head { position: static; }
+  .view--lab.is-single .lab-item--fz .lab-item__media { height: auto; width: 100%; }
+  .view--lab.is-single .lab-item__cap { width: 100%; }
+}
+.view--lab.is-single .lab-item { align-items: flex-start; }
+.view--lab.is-single .lab-item--fz .lab-item__media { align-self: flex-start; flex: none; }
+@media (max-width: 800px) { .view--lab.is-single .lab-item { align-items: stretch; } }
+
+/* About: texto a la izquierda, foto cuadrada a la derecha con la misma altura que el texto */
+.about { display: flex; align-items: stretch; gap: clamp(24px, 4vw, 64px); margin-bottom: 80px; }
+.about .info__lead { margin-bottom: 0; }
+.about { align-items: flex-start; }
+.about__photo { flex: none; width: 260px; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: #d6d5d8; }   /* script.js iguala su lado a la altura del texto */
+.about__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 800px) {
+  .about { flex-direction: column-reverse; gap: 24px; margin-bottom: 48px; }
+  .about__photo { width: 62% !important; height: auto !important; align-self: flex-start; }
+}

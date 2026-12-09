@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="icon" href="favicon.svg?v=20261210c" type="image/svg+xml" />
-  <link rel="icon" href="favicon-32.png?v=20261210c" type="image/png" sizes="32x32" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261210c" />
+  <link rel="icon" href="favicon.svg?v=20261210e" type="image/svg+xml" />
+  <link rel="icon" href="favicon-32.png?v=20261210e" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261210e" />
   <!-- ?v=… obliga al navegador a descargar la versión nueva tras cada cambio -->
-  <link rel="stylesheet" href="styles.css?v=20261210c" />
+  <link rel="stylesheet" href="styles.css?v=20261210e" />
 </head>
 <body data-view="home">
   <div class="frame">
@@ -25,7 +25,7 @@
       <a href="#home" data-view="home"><span>Home</span></a>
       <a href="#works" data-view="works"><span>Works</span></a>
       <a href="#lab" data-view="lab"><span>Lab</span></a>
-      <a href="#info" data-view="info"><span>Info</span></a>
+      <a href="#about" data-view="info"><span>About</span></a>
       <a href="#contacto" data-view="contacto"><span>Contacto</span></a>
     </nav>
 
@@ -74,9 +74,12 @@
     </section>
 
     <!-- INFO -->
-    <section class="view view--info" aria-label="Información">
+    <section class="view view--info" aria-label="About">
       <div class="info">
-        <p class="info__lead" id="presentacion"></p>
+        <div class="about">
+          <p class="info__lead" id="presentacion"></p>
+          <figure class="about__photo"><img id="aboutFoto" alt="Santi García" /></figure>
+        </div>
         <div class="info__cols">
           <div><h2>Servicios</h2><ul id="servicios"></ul></div>
           <div><h2>Clientes</h2><ul id="clientes"></ul></div>
@@ -169,6 +172,6 @@
 
   <!-- contenido.js se pide siempre fresco: lo que cambies en GitHub se ve en cuanto se publica -->
   <script>document.write('<script src="contenido.js?t=' + Date.now() + '"><\/script>');</script>
-  <script src="script.js?v=20261210c"></script>
+  <script src="script.js?v=20261210e"></script>
 </body>
 </html>
