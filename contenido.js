@@ -34,7 +34,7 @@ window.CONTENIDO = {
 
   // ---------- Página About ----------
   presentacion: "Hola, soy Santi García. Igual nos conocemos o igual no. Dedico mi tiempo a tratar de encontrar formas creativas de contar lo ordinario, espero que te guste lo que ves.",
-  fotoAbout: "media/about.jpg",
+  fotoAbout: "about.jpg",
   servicios: ["Dirección Creativa", "Fotografía", "Vídeo"],
   clientes: ["Sonorama", "Niños", "La Milagrosa", "Siloé", "Javypablo", "Mr.Kilombo"],
 
