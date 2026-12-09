@@ -142,10 +142,10 @@ window.CONTENIDO = {
   lab: [
     {
       titulo: "Un lugar llamado Bamako", tipo: "Fanzine", año: 2026, tamaño: "grande",
-      media: "media/lab/fanzine/p-01.jpg",
+      media: "fanzine/p-01.jpg",
       texto: "",
       // visor: se ven las primeras "libres" páginas; el resto aparece bloqueado
-      fanzine: { carpeta: "media/lab/fanzine", paginas: 44, libres: 6 },
+      fanzine: { carpeta: "fanzine", paginas: 44, libres: 6 },
     },
   ],
 };
