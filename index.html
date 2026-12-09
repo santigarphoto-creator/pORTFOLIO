@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="icon" href="favicon.svg?v=20261209b" type="image/svg+xml" />
-  <link rel="icon" href="favicon-32.png?v=20261209b" type="image/png" sizes="32x32" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261209b" />
+  <link rel="icon" href="favicon.svg?v=20261210b" type="image/svg+xml" />
+  <link rel="icon" href="favicon-32.png?v=20261210b" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261210b" />
   <!-- ?v=… obliga al navegador a descargar la versión nueva tras cada cambio -->
-  <link rel="stylesheet" href="styles.css?v=20261209b" />
+  <link rel="stylesheet" href="styles.css?v=20261210b" />
 </head>
 <body data-view="home">
   <div class="frame">
@@ -37,7 +37,7 @@
     <section class="view view--home" aria-label="Proyecto destacado">
       <div class="knock"><h1 class="knock__title" id="hTitle"></h1></div>
       <div class="home-meta"><span id="hClient"></span><span id="hYear"></span></div>
-      <p class="counter"><b id="hNum"></b> / <span id="hTotal"></span> — Scroll</p>
+      <p class="counter"><b id="hNum"></b> / <span id="hTotal"></span> — <span id="scrollHint"></span></p>
     </section>
 
     <!-- WORKS -->
@@ -46,8 +46,9 @@
         <h2 class="sec-head__title">Works <sup id="worksCount"></sup></h2>
         <p class="sec-head__intro" id="worksIntro"></p>
       </header>
+      <div class="filters" id="filters"></div>
       <div class="rows-head">
-        <span>Nº</span><span>Proyecto</span><span>Cliente</span><span>Rol</span><span>Año</span>
+        <span>Nº</span><span>Cliente</span><span>Rol</span><span>Tipo</span><span>Año</span>
       </div>
       <nav class="rows" id="rows" aria-label="Proyectos"></nav>
     </section>
@@ -135,6 +136,26 @@
     </div>
   </div>
 
+  <!-- Visor de fanzine (Lab): primeras páginas abiertas, el resto bloqueado -->
+  <div class="fz" id="fz" hidden>
+    <div class="fz__top">
+      <p class="fz__meta"><strong id="fzTitle"></strong><span id="fzMeta"></span></p>
+      <button class="fz__close" id="fzClose" aria-label="Cerrar">Cerrar ✕</button>
+    </div>
+    <div class="fz__stage">
+      <button class="fz__nav" id="fzPrev" aria-label="Página anterior">←</button>
+      <div class="fz__spread" id="fzSpread"></div>
+      <button class="fz__nav" id="fzNext" aria-label="Página siguiente">→</button>
+      <div class="fz__lock" id="fzLock" hidden>
+        <p class="fz__lock-kicker">Páginas bloqueadas</p>
+        <p class="fz__lock-text" id="fzLockText"></p>
+        <a href="#contacto" class="fz__cta" id="fzCta">Escríbeme para verlo entero <span>→</span></a>
+      </div>
+    </div>
+    <p class="fz__count" id="fzCount"></p>
+    <div class="fz__thumbs" id="fzThumbs"></div>
+  </div>
+
   <!-- Miniatura que sigue al ratón en Works -->
   <div class="preview" id="preview" aria-hidden="true"></div>
 
@@ -146,7 +167,7 @@
 
   <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__name" id="cursorName"></span><span class="cursor__sub" id="cursorSub"><i class="dot"></i>Ver proyecto</span></div>
 
-  <script src="contenido.js?v=20261209b"></script>
-  <script src="script.js?v=20261209b"></script>
+  <script src="contenido.js?v=20261210b"></script>
+  <script src="script.js?v=20261210b"></script>
 </body>
 </html>

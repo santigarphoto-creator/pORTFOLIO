@@ -20,6 +20,12 @@ const C = Object.assign({
 }, window.CONTENIDO || {});
 
 const PROJECTS = (C.proyectos || []).filter((p) => p && p.titulo);
+/* Portada: los proyectos marcados con destacado: true (máx. 5). Si no hay ninguno marcado, los 5 primeros. */
+const FEATURED = (() => { const f = PROJECTS.filter((p) => p.destacado); return (f.length ? f : PROJECTS).slice(0, C.maxDestacados || 5); })();
+/* Imagen o vídeo principal de un proyecto: el clip, la portada o la primera foto */
+const cover = (p) => p.video || p.portada || (Array.isArray(p.fotos) ? p.fotos.find((f) => f && !/^#|^rgb|^hsl/.test(f)) : "") || "";
+const CATS = { video: "Vídeo", foto: "Foto", diseño: "Diseño", diseno: "Diseño" };
+const catOf = (p) => (p.categoria || "video").toLowerCase();
 const LAB = (C.lab || []).filter((x) => x && x.titulo);
 const $ = (id) => document.getElementById(id);
 const body = document.body;
@@ -55,7 +61,8 @@ function mediaNode(src, color, { autoplay = false } = {}) {
 document.title = C.tituloPestana || C.logo;
 document.querySelector('meta[name="description"]').content = C.descripcionGoogle;
 $("logo").textContent = C.logo;
-$("hTotal").textContent = pad(PROJECTS.length);
+$("hTotal").textContent = pad(FEATURED.length);
+$("scrollHint").textContent = window.matchMedia("(hover: none)").matches ? (C.textoScrollMovil || "Desliza entre mis proyectos destacados") : (C.textoScroll || "Scrollea entre mis proyectos destacados");
 $("frase").textContent = C.frase;
 $("presentacion").textContent = C.presentacion;
 $("emailTxt").textContent = C.email;
@@ -70,9 +77,9 @@ fillList("clientes", C.clientes);
 /* =========================================================
    HOME — título gigante con el vídeo dentro
    ========================================================= */
-const layers = PROJECTS.map((p) => {
+const layers = FEATURED.map((p) => {
   const l = el("div", "layer");
-  if (p.video) l.appendChild(mediaNode(p.video));
+  if (cover(p)) l.appendChild(mediaNode(cover(p)));
   else l.style.background = placeholder(p.color || "#3F6FD8");
   $("media").appendChild(l);
   return l;
@@ -103,16 +110,16 @@ function preloadNeighbours(i) {
   });
 }
 
-const bars = PROJECTS.map(() => $("progress").appendChild(document.createElement("i")));
+const bars = FEATURED.map(() => $("progress").appendChild(document.createElement("i")));
 const swap = (node, text) => { const s = el("span", "swap", text); node.replaceChildren(s); };
 
 function setHome(i) {
-  const p = PROJECTS[i];
+  const p = FEATURED[i];
   if (!p) return;
   showMedia(i);
   swap($("hNum"), pad(i + 1));
   swap($("hTitle"), p.cliente || p.titulo);        // en grande: el cliente
-  swap($("hClient"), p.cliente ? p.titulo : "");   // debajo, en pequeño: el proyecto y el año
+  swap($("hClient"), p.rol || (p.cliente ? p.titulo : ""));   // debajo, en pequeño: tu rol (o el proyecto si no hay rol) y el año
   fitTitle();
   swap($("hYear"), p.año || "");
   bars.forEach((b, k) => b.classList.toggle("is-on", k === i));
@@ -133,12 +140,12 @@ document.fonts && document.fonts.ready.then(fitTitle);
 let locked = false;
 const STEP_MS = 900;                               // duración de la transición (igual que en styles.css)
 function step(dir) {
-  if (locked || body.dataset.view !== "home" || !$("player").hidden || !PROJECTS.length) return;
+  if (locked || body.dataset.view !== "home" || !$("player").hidden || !$("fz").hidden || !FEATURED.length) return;
   locked = true;
   const d = dir > 0 ? "next" : "prev";            // dirección del scroll: abajo → el siguiente sube
   $("media").dataset.dir = d;
   document.querySelector(".view--home").dataset.dir = d;
-  setHome((current + dir + PROJECTS.length) % PROJECTS.length);
+  setHome((current + dir + FEATURED.length) % FEATURED.length);
   setTimeout(() => (locked = false), STEP_MS);
 }
 
@@ -180,7 +187,7 @@ window.addEventListener("touchend", (e) => {
   touchY = null;
 });
 document.querySelector(".view--home").addEventListener("click", () => {
-  if (PROJECTS[current]) location.hash = "works/" + slug(PROJECTS[current].titulo);
+  if (FEATURED[current]) location.hash = "works/" + slug(FEATURED[current].titulo);
 });
 
 /* =========================================================
@@ -193,15 +200,38 @@ PROJECTS.forEach((p, i) => {
   const a = el("a", "row");
   a.href = "#works/" + slug(p.titulo);
   a.dataset.index = i;
+  a.dataset.cat = catOf(p);
+  const big = el("span", "row__title", p.cliente || p.titulo);   // en grande: el cliente
+  const nPiezas = list(p.piezas).length;
+  if (nPiezas) big.appendChild(el("sup", null, `(${pad(nPiezas + 1)})`));   // nº de piezas con ese cliente
   a.append(
     el("span", "row__num", pad(i + 1)),
-    el("span", "row__title", p.titulo),
-    el("span", "row__client", p.cliente || ""),
-    el("span", "row__role", p.rol || ""),
+    big,
+    el("span", "row__role", p.rol || ""),                // en pequeño: tu rol…
+    el("span", "row__type", p.formato || ""),            // …y el tipo de proyecto
     el("span", "row__year", p.año || ""),
   );
   $("rows").appendChild(a);
 });
+
+/* Filtros por tipo (Todo / Vídeo / Foto / Diseño): solo si hay más de un tipo */
+const usedCats = [...new Set(PROJECTS.map(catOf))];
+if (usedCats.length > 1) {
+  const bar = $("filters");
+  const mk = (key, label, n) => {
+    const b = el("button", "filter", null);
+    b.append(label, el("sup", null, `(${pad(n)})`));
+    b.dataset.cat = key;
+    b.addEventListener("click", () => {
+      bar.querySelectorAll(".filter").forEach((x) => x.classList.toggle("is-on", x === b));
+      document.querySelectorAll("#rows .row").forEach((r) => (r.hidden = key !== "all" && r.dataset.cat !== key));
+    });
+    bar.appendChild(b);
+    return b;
+  };
+  mk("all", "Todo", PROJECTS.length).classList.add("is-on");
+  usedCats.forEach((c) => mk(c, CATS[c] || c, PROJECTS.filter((p) => catOf(p) === c).length));
+}
 
 /* Miniatura que sigue al ratón por la lista */
 const preview = $("preview");
@@ -213,7 +243,7 @@ $("rows").addEventListener("pointerover", (e) => {
   if (i !== previewIdx) {
     previewIdx = i;
     const p = PROJECTS[i];
-    preview.replaceChildren(mediaNode(p.video || p.portada, p.color, { autoplay: true }));
+    preview.replaceChildren(mediaNode(cover(p), p.color, { autoplay: true }));
     const v = preview.querySelector("video"); if (v) v.play().catch(() => {});
   }
   body.classList.add("preview-on");
@@ -236,7 +266,7 @@ function renderCase(i) {
 
   // Media principal
   const hero = el("div", "case__hero");
-  hero.appendChild(mediaNode(p.video || p.portada, p.color, { autoplay: true }));
+  hero.appendChild(mediaNode(cover(p), p.color, { autoplay: true }));
   if (youtubeId(p.youtube)) {
     const b = el("button", "case__play");
     b.innerHTML = '<i class="dot"></i>Ver vídeo completo';
@@ -271,6 +301,37 @@ function renderCase(i) {
     }
     txt.appendChild(col);
     box.appendChild(txt);
+  }
+
+  // Más piezas para el mismo cliente
+  const piezas = list(p.piezas).filter((x) => x && (x.titulo || x.video || x.youtube));
+  if (piezas.length) {
+    const sec = el("section", "case__piezas");
+    const hd = el("h3"); hd.append(`Más con ${p.cliente || p.titulo} `, el("sup", null, `(${pad(piezas.length)})`));
+    const grid = el("div", "piezas-grid");
+    piezas.forEach((x, k) => {
+      const card = el("figure", "pieza");
+      const m = el("div", "pieza__media");
+      m.appendChild(mediaNode(x.video || x.portada || "", x.color || p.color));
+      const v = m.querySelector("video");
+      card.addEventListener("pointerenter", () => v && v.play().catch(() => {}));
+      card.addEventListener("pointerleave", () => v && v.pause());
+      const cap = el("figcaption");
+      cap.append(el("span", null, pad(k + 1)), el("strong", null, x.titulo || ""), el("span", null, [x.formato, x.año].filter(Boolean).join(" · ")));
+      if (youtubeId(x.youtube)) cap.appendChild(el("em", null, "Ver ↗"));
+      card.append(m, cap);
+      card.addEventListener("click", () => {
+        if (youtubeId(x.youtube)) return openPlayer(x.youtube);
+        if (x.video) {   // sin YouTube: se ve arriba, en grande
+          hero.querySelector("video, img, .ph")?.replaceWith(mediaNode(x.video, p.color, { autoplay: true }));
+          hero.querySelector("video")?.play().catch(() => {});
+          $("caseScroll").scrollTo({ top: hero.offsetTop - 80, behavior: "smooth" });
+        }
+      });
+      grid.appendChild(card);
+    });
+    sec.append(hd, grid);
+    box.appendChild(sec);
   }
 
   // Behind the scenes: fotos del rodaje hechas con el móvil (debajo de la descripción)
@@ -328,12 +389,103 @@ LAB.forEach((x, i) => {
   b.append(m, cap);
   b.addEventListener("pointerenter", () => { const v = m.querySelector("video"); if (v) v.play().catch(() => {}); });
   b.addEventListener("pointerleave", () => { const v = m.querySelector("video"); if (v) v.pause(); });
-  b.addEventListener("click", () => openLab(i));
+  if (x.fanzine) {   // fanzine: formato vertical y aviso de páginas abiertas
+    b.classList.add("lab-item--fz");
+    m.appendChild(el("span", "lab-item__badge", `Hojea ${x.fanzine.libres} páginas →`));
+  }
+  b.addEventListener("click", () => (x.fanzine ? openFanzine(x) : openLab(i)));
   $("labGrid").appendChild(b);
 });
 if (!LAB.length) $("labGrid").appendChild(el("p", "lab-empty", "Próximamente."));
 
 function openLab(i) { openBox(LAB[i]); }
+
+/* =========================================================
+   VISOR DE FANZINE — se ven las primeras páginas; el resto, borrosas y bloqueadas
+   En contenido.js: fanzine: { carpeta: "media/lab/fanzine", paginas: 44, libres: 6 }
+   Archivos: p-01.jpg … (abiertas) y lock-07.jpg … (borrosas)
+   ========================================================= */
+let FZ = null, fzPos = 0;
+const fzSingle = () => window.matchMedia("(max-width: 800px)").matches;
+function fzSrc(n) {
+  const f = FZ.fanzine, nn = String(n).padStart(2, "0");
+  return `${f.carpeta}/${n <= f.libres ? "p" : "lock"}-${nn}.jpg`;
+}
+function fzSpreads() {   // portada sola, luego dobles páginas (en móvil, de una en una)
+  const total = FZ.fanzine.paginas, out = [];
+  if (fzSingle()) { for (let n = 1; n <= total; n++) out.push([n]); return out; }
+  out.push([1]);
+  for (let n = 2; n <= total; n += 2) out.push(n + 1 <= total ? [n, n + 1] : [n]);
+  return out;
+}
+function fzRender() {
+  const f = FZ.fanzine, spreads = fzSpreads();
+  fzPos = Math.max(0, Math.min(fzPos, spreads.length - 1));
+  const pages = spreads[fzPos];
+  const box = $("fzSpread"); box.replaceChildren();
+  box.classList.toggle("is-single", pages.length === 1);
+  pages.forEach((n) => {
+    const pg = el("figure", "fz__page" + (n > f.libres ? " is-locked" : ""));
+    pg.appendChild(Object.assign(document.createElement("img"), { src: fzSrc(n), alt: `Página ${n}`, draggable: false }));
+    box.appendChild(pg);
+  });
+  const locked = pages.some((n) => n > f.libres);
+  $("fzLock").hidden = !locked;
+  // el aviso se coloca encima de la primera página bloqueada (no tapa las abiertas)
+  const firstLocked = box.querySelector(".fz__page.is-locked");
+  (firstLocked || $("fz").querySelector(".fz__stage")).appendChild($("fzLock"));
+  $("fzCount").textContent = `${pages.map(pad).join("–")} / ${pad(f.paginas)}`;
+  $("fzPrev").disabled = fzPos === 0;
+  $("fzNext").disabled = fzPos === spreads.length - 1;
+  $("fzThumbs").querySelectorAll("button").forEach((t) => t.classList.toggle("is-on", pages.includes(+t.dataset.n)));
+}
+function openFanzine(x) {
+  FZ = x; fzPos = 0;
+  const f = x.fanzine;
+  $("fzTitle").textContent = x.titulo;
+  $("fzMeta").textContent = [x.tipo, x.año, `${f.paginas} páginas`].filter(Boolean).join(" · ");
+  $("fzLockText").textContent = `Aquí puedes ver las ${f.libres} primeras páginas. Si quieres verlo entero, escríbeme y te lo enseño.`;
+  const th = $("fzThumbs"); th.replaceChildren();
+  for (let n = 1; n <= f.paginas; n++) {
+    const b = el("button", "fz__thumb" + (n > f.libres ? " is-locked" : ""));
+    b.dataset.n = n;
+    b.appendChild(Object.assign(document.createElement("img"), { src: fzSrc(n), alt: "", loading: "lazy" }));
+    b.addEventListener("click", () => { fzPos = fzSpreads().findIndex((s) => s.includes(n)); fzRender(); });
+    th.appendChild(b);
+  }
+  $("fz").hidden = false;
+  fzRender();
+}
+function closeFanzine() { $("fz").hidden = true; }
+$("fzPrev").addEventListener("click", () => { fzPos--; fzRender(); });
+$("fzNext").addEventListener("click", () => { fzPos++; fzRender(); });
+$("fzClose").addEventListener("click", closeFanzine);
+window.addEventListener("keydown", (e) => {
+  if ($("fz").hidden) return;
+  if (e.key === "ArrowRight") { fzPos++; fzRender(); }
+  if (e.key === "ArrowLeft") { fzPos--; fzRender(); }
+  if (e.key === "Escape") closeFanzine();
+});
+window.addEventListener("resize", () => { if (!$("fz").hidden) fzRender(); });
+// deslizar en móvil
+let fzX = null;
+$("fzSpread").addEventListener("touchstart", (e) => (fzX = e.touches[0].clientX), { passive: true });
+$("fzSpread").addEventListener("touchend", (e) => {
+  if (fzX === null) return;
+  const d = fzX - e.changedTouches[0].clientX;
+  if (Math.abs(d) > 40) { fzPos += d > 0 ? 1 : -1; fzRender(); }
+  fzX = null;
+});
+// "Escríbeme": abre el formulario con el mensaje ya escrito
+$("fzCta").addEventListener("click", () => {
+  closeFanzine();
+  setTimeout(() => {
+    const t = document.querySelector('#form textarea[name="mensaje"]');
+    if (t && !t.value) t.value = `Hola Santi, me gustaría ver «${FZ.titulo}» entero.`;
+    const otro = [...document.querySelectorAll('#form input[name="tipo"]')].find((r) => /otro/i.test(r.value));
+    if (otro) otro.checked = true;
+  }, 50);
+});
 /* Ampliación genérica (piezas del Lab y fotos de behind the scenes) */
 function openBox(x) {
   const m = $("labBoxMedia"); m.replaceChildren(mediaNode(x.media, x.color, { autoplay: true }));
@@ -439,7 +591,7 @@ const cursor = $("cursor");
 let mx = 0, my = 0, cx = 0, cy = 0, px = 0, py = 0, idle = null;
 
 function updateCursorText() {
-  const p = PROJECTS[current];
+  const p = FEATURED[current];
   if (body.dataset.view !== "home" || !p) { body.classList.remove("cursor-on"); return false; }
   if ($("cursorName").textContent !== p.titulo) {
     $("cursorName").textContent = p.titulo;

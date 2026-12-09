@@ -35,14 +35,19 @@ window.CONTENIDO = {
   // ---------- Página Info ----------
   presentacion: "Hola, soy Santi García, igual nos conocemos o igual no, dedico mi tiempo a tratar de encontrar formas creativas de contar lo ordinario, espero que te guste lo que ves.",
   servicios: ["Dirección Creativa", "Fotografía", "Vídeo"],
-  clientes: ["Sonorama", "Niños Bravos", "La Milagrosa", "Siloé", "Javypablo", "Mr.Kilombo"],
+  clientes: ["Sonorama", "Niños", "La Milagrosa", "Siloé", "Javypablo", "Mr.Kilombo"],
+
+  // ---------- Portada ----------
+  // En la portada salen los proyectos con destacado: true (máximo 5). En Works salen todos.
+  textoScroll: "Scrollea entre mis proyectos destacados",
+  textoScrollMovil: "Desliza entre mis proyectos destacados",
 
   // ---------- Works ----------
   worksIntro: "Una selección de proyectos de dirección creativa, vídeo y foto.",
 
   // ---------- Proyectos ----------
   // Campos de cada proyecto (solo titulo es obligatorio; lo que dejes vacío no se muestra):
-  //   titulo, cliente, año
+  //   titulo, cliente, año (un año, 2025, o un periodo entre comillas, "2023–Hoy")
   //   rol:         qué hiciste tú, p. ej. "Dirección creativa · Realización"
   //   formato:     p. ej. "Videoclip", "Campaña", "Aftermovie"
   //   video:       clip corto de fondo, p. ej. "media/holo.mp4"
@@ -53,15 +58,27 @@ window.CONTENIDO = {
   //   bts:         fotos de móvil del rodaje (behind the scenes), con pie opcional:
   //                ["media/bts/sonorama-1.jpg", { src: "media/bts/sonorama-2.jpg", texto: "4 a.m., montando el directo" }]
   //   color:       color provisional mientras no haya vídeo ni fotos
+  //   destacado:   true → sale en la portada (máx. 5). Si no, solo en Works
+  //   categoria:   "video", "foto" o "diseño" (para los filtros de Works)
+  //   portada:     imagen principal para proyectos de foto o diseño, p. ej. "media/cartel.jpg"
+  //   piezas:      más trabajos para el mismo cliente. Cada uno:
+  //                { titulo: "Nombre", formato: "Videoclip", año: 2025, video: "media/x.mp4", youtube: "https://…" }
+  //
+  // Ejemplo de proyecto de FOTO o DISEÑO (sin vídeo):
+  //   { titulo: "Gira 2026", cliente: "Siloé", año: 2026, rol: "Fotografía", formato: "Fotografía de gira",
+  //     categoria: "foto", portada: "media/siloe-1.jpg",
+  //     fotos: ["media/siloe-1.jpg", "media/siloe-2.jpg", "media/siloe-3.jpg"] },
   proyectos: [
     {
-      titulo: "La Casa", cliente: "Niños Bravos", año: 2026,
+      titulo: "La Casa", cliente: "Niños", año: "2023–Hoy",
       rol: "Director creativo & filmmaker", formato: "Videoclip",
       video: "media/ninos-bravos-la-casa.mp4", youtube: "https://youtu.be/SLu8hDOxtGg",
-      descripcion: ["Creación del mundo audiovisual de Niños Bravos desde su comienzo, desde la conceptualización de las ideas hasta la ejecución."],
+      descripcion: ["Creación del mundo audiovisual de Niños desde su comienzo, desde la conceptualización de las ideas hasta la ejecución."],
       creditos: ["Dirección: Santi García"],
       fotos: [],
       bts: [],
+      destacado: true, categoria: "video",
+      piezas: [],
       color: "#7A5A3E",
     },
     {
@@ -72,6 +89,7 @@ window.CONTENIDO = {
       creditos: ["Dirección: Santi García", "DOP: Luissupertramp", "Producción: Juan Almansa"],
       fotos: [],
       bts: [],
+      destacado: true, categoria: "video",
       color: "#0B5FA8",
     },
     {
@@ -90,6 +108,7 @@ window.CONTENIDO = {
       ],
       fotos: [],
       bts: [],
+      destacado: true, categoria: "video",
       color: "#8A2A2A",
     },
     {
@@ -97,6 +116,8 @@ window.CONTENIDO = {
       rol: "Dirección", formato: "Videoclip",
       video: "media/mr-kilombo-el-camino.mp4", youtube: "",
       descripcion: [], creditos: [], fotos: [], bts: [],
+      destacado: true, categoria: "video",
+      piezas: [],
       color: "#6B4A2E",
     },
     {
@@ -104,6 +125,7 @@ window.CONTENIDO = {
       rol: "", formato: "Videoclip",
       video: "media/lola-navalon-tan-lejos.mp4", youtube: "",
       descripcion: [], creditos: [], fotos: [], bts: [],
+      destacado: true, categoria: "video",
       color: "#B0705A",
     },
   ],
@@ -118,11 +140,12 @@ window.CONTENIDO = {
   //   enlace: opcional, p. ej. a Instagram o Behance
   //   color:  provisional mientras no haya media
   lab: [
-    { titulo: "Cromos",          tipo: "Experimento", año: 2026, tamaño: "grande",  media: "", texto: "Descripción corta de la pieza.", enlace: "", color: "#1F3B7A" },
-    { titulo: "Noches de gira",  tipo: "Foto",        año: 2026, tamaño: "mediano", media: "", texto: "", enlace: "", color: "#2B2B33" },
-    { titulo: "Fanzine A5",      tipo: "Editorial",   año: 2025, tamaño: "pequeño", media: "", texto: "", enlace: "", color: "#4A6FB8" },
-    { titulo: "Loops",           tipo: "Motion",      año: 2025, tamaño: "mediano", media: "", texto: "", enlace: "", color: "#0B5FA8" },
-    { titulo: "Retratos 35 mm",  tipo: "Foto",        año: 2025, tamaño: "mediano", media: "", texto: "", enlace: "", color: "#6A86C4" },
-    { titulo: "Pruebas de luz",  tipo: "Experimento", año: 2024, tamaño: "grande",  media: "", texto: "", enlace: "", color: "#12809F" },
+    {
+      titulo: "Un lugar llamado Bamako", tipo: "Fanzine", año: 2026, tamaño: "grande",
+      media: "media/lab/fanzine/p-01.jpg",
+      texto: "",
+      // visor: se ven las primeras "libres" páginas; el resto aparece bloqueado
+      fanzine: { carpeta: "media/lab/fanzine", paginas: 44, libres: 6 },
+    },
   ],
 };
