@@ -10,7 +10,7 @@ const C = Object.assign({
   servicios: [], clientes: [], proyectos: [],
   contactoTitulo: "Cuéntame tu proyecto",
   contactoIntro: "Te respondo en menos de 48 horas.",
-  tiposProyecto: ["Dirección creativa", "Vídeo", "Foto", "Otro"],
+  tiposProyecto: ["Dirección creativa", "Vídeo", "Foto", "Fanzine", "Otro"],
   presupuestos: [],
   mensajeEnviado: "¡Gracias! Lo he recibido y te escribo muy pronto.",
   formspree: "",
@@ -435,6 +435,7 @@ if (LAB.length === 1) {
     a.addEventListener("click", () => setTimeout(() => {
       const t = document.querySelector('#form textarea[name="mensaje"]');
       if (t && !t.value) t.value = `Hola Santi, me interesa «${x.titulo}».`;
+      pickTipo();
     }, 50));
     more.appendChild(a);
   }
@@ -528,11 +529,14 @@ function fzSpreads() {   // portada sola, luego dobles páginas (en móvil, de u
   for (let n = 2; n <= total; n += 2) out.push(n + 1 <= total ? [n, n + 1] : [n]);
   return out;
 }
+const FZ_LOCK = $("fzLock");
 function fzRender() {
   const f = FZ.fanzine, spreads = fzSpreads();
   fzPos = Math.max(0, Math.min(fzPos, spreads.length - 1));
   const pages = spreads[fzPos];
-  const box = $("fzSpread"); box.replaceChildren();
+  const box = $("fzSpread");
+  $("fz").querySelector(".fz__stage").appendChild(FZ_LOCK);   // lo rescata antes de vaciar las páginas
+  box.replaceChildren();
   box.classList.toggle("is-single", pages.length === 1);
   pages.forEach((n) => {
     const pg = el("figure", "fz__page" + (n > f.libres ? " is-locked" : ""));
@@ -540,10 +544,10 @@ function fzRender() {
     box.appendChild(pg);
   });
   const locked = pages.some((n) => n > f.libres);
-  $("fzLock").hidden = !locked;
+  FZ_LOCK.hidden = !locked;
   // el aviso se coloca encima de la primera página bloqueada (no tapa las abiertas)
   const firstLocked = box.querySelector(".fz__page.is-locked");
-  (firstLocked || $("fz").querySelector(".fz__stage")).appendChild($("fzLock"));
+  (firstLocked || $("fz").querySelector(".fz__stage")).appendChild(FZ_LOCK);
   $("fzCount").textContent = `${pages.map(pad).join("–")} / ${pad(f.paginas)}`;
   $("fzPrev").disabled = fzPos === 0;
   $("fzNext").disabled = fzPos === spreads.length - 1;
@@ -592,10 +596,15 @@ $("fzCta").addEventListener("click", () => {
   setTimeout(() => {
     const t = document.querySelector('#form textarea[name="mensaje"]');
     if (t && !t.value) t.value = `Hola Santi, me gustaría ver «${FZ.titulo}» entero.`;
-    const otro = [...document.querySelectorAll('#form input[name="tipo"]')].find((r) => /otro/i.test(r.value));
-    if (otro) otro.checked = true;
+    pickTipo();
   }, 50);
 });
+// marca "Fanzine" en el formulario (o "Otro" si no existe esa opción)
+function pickTipo() {
+  const rs = [...document.querySelectorAll('#form input[name="tipo"]')];
+  const r = rs.find((r) => /fanzine/i.test(r.value)) || rs.find((r) => /otro/i.test(r.value));
+  if (r) r.checked = true;
+}
 /* Ampliación genérica (piezas del Lab y fotos de behind the scenes) */
 function openBox(x) {
   const m = $("labBoxMedia"); m.replaceChildren(mediaNode(x.media, x.color, { autoplay: true }));

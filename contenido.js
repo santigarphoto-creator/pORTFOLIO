@@ -26,7 +26,7 @@ window.CONTENIDO = {
   // ---------- Página Contacto (formulario) ----------
   contactoTitulo: "Cuéntame tu proyecto",
   contactoIntro: "Te respondo en menos de 48 horas.",
-  tiposProyecto: ["Dirección Creativa", "Vídeo", "Foto", "Otro"],
+  tiposProyecto: ["Dirección Creativa", "Vídeo", "Foto", "Fanzine", "Otro"],
   mensajeEnviado: "¡Gracias! Lo he recibido y te escribo muy pronto.",
   // Dirección de tu formulario en Formspree, p. ej. "https://formspree.io/f/abcdwxyz"
   // (si lo dejas vacío, el botón Enviar abre tu correo con el mensaje ya escrito)
@@ -151,14 +151,14 @@ window.CONTENIDO = {
         "En este fanzine recojo algunos de los momentos del viaje.",
       ],
       // recorte de prensa que acompaña al texto
-      noticia: { imagen: "fanzine-fotos/noticia.jpg", pie: "RTVE, 27 de abril de 2026" },
+      noticia: { imagen: "fanzine-fotos/noticia.jpg", pie: "Cadena SER, 26 de abril de 2026" },
       // colofón opcional (letra pequeña), p. ej.: "A5, 44 páginas. Bamako, Mali, 2026."
       colofon: "",
       contacto: "¿Quieres una copia? Escríbeme",
       // fotos sueltas sobre la mesa del Lab: se arrastran y se "revelan" al tocarlas
       fotos: ["fanzine-fotos/foto-1.jpg", "fanzine-fotos/foto-2.jpg", "fanzine-fotos/foto-3.jpg", "fanzine-fotos/foto-4.jpg", "fanzine-fotos/foto-5.jpg"],
       // visor: se ven las primeras "libres" páginas; el resto aparece bloqueado
-      fanzine: { carpeta: "fanzine", paginas: 44, libres: 6 },
+      fanzine: { carpeta: "fanzine", paginas: 44, libres: 22 },
     },
   ],
 };
