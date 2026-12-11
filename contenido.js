@@ -156,7 +156,7 @@ window.CONTENIDO = {
       colofon: "",
       contacto: "¿Quieres una copia? Escríbeme",
       // fotos sueltas sobre la mesa del Lab: se arrastran y se "revelan" al tocarlas
-      fotos: ["fanzine-fotos/foto-1.jpg", "fanzine-fotos/foto-2.jpg", "fanzine-fotos/foto-3.jpg", "fanzine-fotos/foto-4.jpg", "fanzine-fotos/foto-5.jpg"],
+      fotos: ["fanzine-fotos/foto-1.jpg", "fanzine-fotos/foto-2.jpg", "fanzine-fotos/foto-3.jpg", "fanzine-fotos/foto-4.jpg", "fanzine-fotos/foto-moto.jpg"],
       // visor: se ven las primeras "libres" páginas; el resto aparece bloqueado
       fanzine: { carpeta: "fanzine", paginas: 44, libres: 22 },
     },
