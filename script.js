@@ -410,6 +410,104 @@ if (!LAB.length) $("labGrid").appendChild(el("p", "lab-empty", "Próximamente.")
 // Con una sola pieza: el título del Lab a la izquierda y la pieza en grande a la derecha
 document.querySelector(".view--lab").classList.toggle("is-single", LAB.length === 1);
 
+/* Con una sola pieza se cuenta más: historia, ficha técnica y botón de contacto */
+if (LAB.length === 1) {
+  const x = LAB[0];
+  const more = el("div", "lab-more");
+  // la pieza se queda solo con la portada; la información va en esta columna
+  const item = $("labGrid").querySelector(".lab-item");
+  if (item) item.querySelectorAll(".lab-item__cap, .lab-item__text").forEach((n) => n.remove());
+  more.appendChild(el("p", "lab-more__kicker", [x.tipo, x.año].filter(Boolean).join(", ")));
+  more.appendChild(el("h3", "lab-more__title", x.titulo));
+  if (x.texto) more.appendChild(el("p", "lab-more__lead", x.texto));
+  list(x.historia).forEach((par) => more.appendChild(el("p", "lab-more__p", par)));
+  if (x.noticia && x.noticia.imagen) {
+    const fig = el("figure", "lab-more__news");
+    fig.appendChild(Object.assign(document.createElement("img"), { src: x.noticia.imagen, alt: x.noticia.pie || "Noticia", loading: "lazy" }));
+    if (x.noticia.pie) fig.appendChild(el("figcaption", null, x.noticia.pie));
+    more.appendChild(fig);
+  }
+  const colofon = x.colofon || list(x.ficha).join(". ");
+  if (colofon) more.appendChild(el("p", "lab-more__colofon", colofon));
+  if (x.contacto) {
+    const a = el("a", "lab-more__cta"); a.href = "#contacto";
+    a.textContent = x.contacto;
+    a.addEventListener("click", () => setTimeout(() => {
+      const t = document.querySelector('#form textarea[name="mensaje"]');
+      if (t && !t.value) t.value = `Hola Santi, me interesa «${x.titulo}».`;
+    }, 50));
+    more.appendChild(a);
+  }
+  $("labGrid").appendChild(more);
+}
+
+/* LAB — cuarto oscuro: fotos sueltas que se arrastran y se revelan al tocarlas */
+(function labDarkroom() {
+  const view = document.querySelector(".view--lab");
+  const fotos = LAB.flatMap((x) => list(x.fotos));
+  // luz roja que sigue al ratón y grano de película
+  view.appendChild(el("div", "lab-grain"));
+  const glow = el("div", "lab-glow"); view.appendChild(glow);
+  view.addEventListener("pointermove", (e) => {
+    glow.style.setProperty("--x", e.clientX + "px");
+    glow.style.setProperty("--y", e.clientY + "px");
+  });
+  // la portada del fanzine se inclina con el ratón
+  const cover = view.querySelector(".lab-item--fz .lab-item__media");
+  if (cover && matchMedia("(hover: hover)").matches) {
+    cover.addEventListener("pointermove", (e) => {
+      const r = cover.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      cover.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+      cover.style.setProperty("--gx", (x + 0.5) * 100 + "%"); cover.style.setProperty("--gy", (y + 0.5) * 100 + "%");
+    });
+    cover.addEventListener("pointerleave", () => (cover.style.transform = ""));
+  }
+  if (!fotos.length) return;
+  const mesa = el("div", "lab-mesa");
+  const tip = el("span", "lab-tip"); view.appendChild(tip);
+  let z = 10;
+  view.addEventListener("pointermove", (e) => {
+    const f = e.target.closest && e.target.closest(".lab-print");
+    tip.textContent = f ? (f.classList.contains("is-revealed") ? "mover" : "revelar") : "";
+    tip.classList.toggle("is-on", !!f && !f.classList.contains("is-drag"));
+    tip.style.transform = `translate(${e.clientX + 16}px, ${e.clientY + 14}px)`;
+  });
+  // posiciones de partida: un montón desordenado
+  const mobile = matchMedia("(max-width: 800px)").matches;
+  const spots = mobile
+    ? [[4, 12, -4, 1], [46, 8, 3, .8], [12, 46, 2, .9], [52, 44, -3, 1.1], [30, 24, 5, .7], [6, 62, -2, .8], [44, 66, -5, 1]]
+    : [[5, 42, -4, 1], [19, 47, 3, .78], [3, 60, 2, .9], [16, 63, -3, 1.12], [27, 52, 5, .7], [9, 70, -2, .8], [24, 40, -5, 1]];
+  fotos.forEach((src, i) => {
+    const f = el("div", "lab-print");
+    const [x, y, r, k] = spots[i % spots.length];
+    f.style.left = x + "%"; f.style.top = y + "%"; f.style.setProperty("--r", r + "deg"); f.style.setProperty("--k", k);
+    f.style.zIndex = ++z;
+    const img = Object.assign(document.createElement("img"), { src, alt: "", draggable: false, loading: "lazy" });
+    f.appendChild(img);
+    let sx, sy, ox, oy, moved;
+    f.addEventListener("pointerdown", (e) => {
+      e.preventDefault(); f.setPointerCapture(e.pointerId);
+      sx = e.clientX; sy = e.clientY; ox = f.offsetLeft; oy = f.offsetTop; moved = false;
+      f.style.zIndex = ++z; f.classList.add("is-drag");
+      f.classList.add("is-revealed"); tip.classList.remove("is-on");
+    });
+    f.addEventListener("pointermove", (e) => {
+      if (!f.classList.contains("is-drag")) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+      const W = mesa.clientWidth - f.offsetWidth * 0.4, H = mesa.clientHeight - f.offsetHeight * 0.4;
+      f.style.left = Math.max(-f.offsetWidth * 0.4, Math.min(W, ox + dx)) + "px";
+      f.style.top = Math.max(-f.offsetHeight * 0.4, Math.min(H, oy + dy)) + "px";
+      f.style.setProperty("--tilt", Math.max(-8, Math.min(8, e.movementX)) + "deg");
+    });
+    const drop = () => { f.classList.remove("is-drag"); f.style.setProperty("--tilt", "0deg"); };
+    f.addEventListener("pointerup", drop); f.addEventListener("pointercancel", drop);
+    mesa.appendChild(f);
+  });
+  view.appendChild(mesa);
+})();
+
 function openLab(i) { openBox(LAB[i]); }
 
 /* =========================================================
