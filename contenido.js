@@ -148,7 +148,7 @@ window.CONTENIDO = {
       // Texto que acompaña al fanzine (cada frase entre comillas es un párrafo):
       historia: [
         "Durante el mes de abril de 2026, mientras en Bamako (Mali) se producía uno de los atentados terroristas más sonados de la historia del país, me encontraba con mi cámara acompañando al grupo Niños en su visita al festival «Hola Bamako», dejándonos empapar por la cultura de su gente y su tradición musical.",
-        "En este fanzine recojo algunos de los momentos del viaje.",
+        "En este fanzine recojo algunos de los momentos del viaje. Cada ejemplar es único: algunas de sus páginas llevan intervención a mano, así que no hay dos iguales.",
       ],
       // recorte de prensa que acompaña al texto
       noticia: { imagen: "fanzine-fotos/noticia.jpg", pie: "Cadena SER, 26 de abril de 2026" },
