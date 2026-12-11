@@ -1,3 +1,12 @@
+/* Si una imagen no está en su carpeta, la busca suelta en la raíz (por si se subió fuera);
+   si tampoco está, quita la foto de la mesa del Lab para que no se vea rota */
+document.addEventListener("error", (e) => {
+  const i = e.target;
+  if (!i || i.tagName !== "IMG") return;
+  const src = i.getAttribute("src") || "";
+  if (!i.dataset.fb && src.includes("/") && !/^https?:/.test(src)) { i.dataset.fb = "1"; i.src = src.split("?")[0].split("/").pop(); return; }
+  const pr = i.closest(".lab-print"); if (pr) pr.remove();
+}, true);
 /* =========================================================
    Lógica de la web. Para cambiar textos, proyectos o el Lab,
    edita contenido.js (no hace falta tocar este archivo).
