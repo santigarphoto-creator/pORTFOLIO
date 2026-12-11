@@ -151,7 +151,7 @@ window.CONTENIDO = {
         "En este fanzine recojo algunos de los momentos del viaje. Cada ejemplar es único: algunas de sus páginas llevan intervención a mano, así que no hay dos iguales.",
       ],
       // recorte de prensa que acompaña al texto
-      noticia: { imagen: "fanzine-fotos/noticia.jpg", pie: "Cadena SER, 26 de abril de 2026" },
+      noticia: { imagen: "noticia-ser.jpg", pie: "Cadena SER, 26 de abril de 2026" },
       // colofón opcional (letra pequeña), p. ej.: "A5, 44 páginas. Bamako, Mali, 2026."
       colofon: "",
       contacto: "¿Quieres una copia? Escríbeme",

@@ -67,8 +67,8 @@ function mediaNode(src, color, { autoplay = false } = {}) {
 }
 
 /* ---------- Textos generales ---------- */
-document.title = C.tituloPestana || C.logo;
-document.querySelector('meta[name="description"]').content = C.descripcionGoogle;
+// El título y la descripción para Google están fijos en index.html (<head>), para que
+// también los lean WhatsApp, Instagram, etc., que no ejecutan este archivo.
 $("logo").textContent = C.logo;
 $("hTotal").textContent = pad(FEATURED.length);
 $("scrollHint").textContent = window.matchMedia("(hover: none)").matches ? (C.textoScrollMovil || "Desliza entre mis proyectos destacados") : (C.textoScroll || "Scrollea entre mis proyectos destacados");
