@@ -325,7 +325,27 @@ function renderCase(i) {
     const txt = el("section", "case__text");
     txt.appendChild(el("h3", null, "Sobre el proyecto"));
     const col = el("div");
-    list(p.descripcion).forEach((par) => col.appendChild(el("p", "case__desc", par)));
+    const desc = el("div", "case__descs");
+    list(p.descripcion).forEach((par) => desc.appendChild(el("p", "case__desc", par)));
+    col.appendChild(desc);
+    // Checklist opcional al lado de la descripción ("Qué hicimos")
+    const check = list(p.checklist);
+    if (check.length) {
+      col.classList.add("has-check");
+      const aside = el("aside", "case__check");
+      aside.appendChild(el("h4", null, p.checklistTitulo || "Qué hicimos"));
+      const ul = el("ul");
+      check.forEach((t, k) => {
+        const li = el("li"); li.style.setProperty("--i", k);
+        li.textContent = t;
+        ul.appendChild(li);
+      });
+      aside.appendChild(ul);
+      col.appendChild(aside);
+      // las etiquetas aparecen una a una cuando la lista entra en pantalla
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { aside.classList.add("is-done"); io.disconnect(); } }), { threshold: 0.4 });
+      io.observe(aside);
+    }
     if (list(p.creditos).length) {
       const ul = el("ul", "case__credits");
       list(p.creditos).forEach((c) => {

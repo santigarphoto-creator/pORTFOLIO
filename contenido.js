@@ -64,6 +64,7 @@ window.CONTENIDO = {
   //   destacado:   true → sale en la portada (máx. 5). Si no, solo en Works
   //   categoria:   "video", "foto" o "diseño" (para los filtros de Works)
   //   portada:     imagen principal para proyectos de foto o diseño, p. ej. "media/cartel.jpg"
+  //   checklist:   lista de tareas que sale al lado de la descripción ("Qué hicimos"), p. ej. ["Guion", "Rodaje", "Edición"]
   //   piezas:      más trabajos para el mismo cliente. Cada uno:
   //                { titulo: "Nombre", formato: "Videoclip", año: 2025, video: "media/x.mp4", youtube: "https://…" }
   //
@@ -103,6 +104,15 @@ window.CONTENIDO = {
         "Dirección del equipo audiovisual oficial de Sonorama Ribera 2026: montaje de piezas en directo durante el festival y aftermovie final.",
         "Sonorama buscaba transmitir la esencia del festival en sus piezas de vídeo, y llevamos el alma del festival a la imagen.",
       ],
+      checklist: [
+        "Comunicación con Sonorama",
+        "Organización de cámaras por escenarios (más de 5 escenarios)",
+        "Organización de edición y descansos",
+        "Grabación y edición durante el festival",
+        "Entrega de materiales",
+        "Entrega de brutos ordenados",
+        "Disfrutar de buena música",
+      ],
       creditos: [
         "Dirección: Santi García",
         "Producción: Lola Navalón",
@@ -110,7 +120,7 @@ window.CONTENIDO = {
         "Edición: Luissupertramp, Ana Scast, Patricia Ruiz y Santi García",
       ],
       fotos: [],
-      bts: [],
+      bts: ["media/bts/sonorama-1.jpg", "media/bts/sonorama-2.jpg", "media/bts/sonorama-3.jpg", "media/bts/sonorama-4.jpg", "media/bts/sonorama-5.jpg", "media/bts/sonorama-6.jpg", "media/bts/sonorama-7.jpg"],
       destacado: true, categoria: "video",
       color: "#8A2A2A",
     },

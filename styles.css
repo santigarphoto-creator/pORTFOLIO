@@ -623,3 +623,16 @@ button.cv-link { font: inherit; font-size: 11px; color: inherit; background: non
 #cvItem.is-open .cv-opt:nth-child(2) { transition-delay: .05s, .05s, 0s, 0s; }
 .info__cols a.cv-opt:hover { background: #3F6FD8; border-color: #3F6FD8; color: #fff; }
 @media (max-width: 800px) { .cv-opts { display: flex; margin: 8px 0 0; } }
+
+/* Ficha: "Qué hicimos" como etiquetas debajo de la descripción */
+.has-check { display: flex; flex-direction: column; }
+.case__check { margin: 26px 0 4px; }
+.case__check h4 { font-size: 10px; font-weight: 500; opacity: .55; margin-bottom: 14px; }
+.case__check ul { display: flex; flex-wrap: wrap; gap: 8px; max-width: 860px; }
+.case__check li { padding: 9px 16px; border: 1px solid currentColor; border-radius: 999px; font-size: 12px; letter-spacing: .02em; line-height: 1.2;
+  opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease-out), transform .5s var(--ease-out), background .25s, color .25s;
+  transition-delay: calc(var(--i) * .07s), calc(var(--i) * .07s), 0s, 0s; }
+.case__check.is-done li { opacity: 1; transform: none; }
+.case__check li:hover { background: var(--ink-dark); color: #fff; border-color: var(--ink-dark); }
+.case__check li:last-child { background: #3F6FD8; border-color: #3F6FD8; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .case__check li { opacity: 1; transform: none; transition: none; } }
