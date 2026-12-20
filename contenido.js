@@ -75,7 +75,7 @@ window.CONTENIDO = {
   proyectos: [
     {
       titulo: "La Casa", cliente: "Niños", año: "2023–Hoy",
-      rol: "Director creativo & filmmaker", formato: "Videoclip",
+      rol: "Director creativo & filmmaker", formato: "Dirección creativa + Vídeo + Foto",
       video: "media/ninos-bravos-la-casa.mp4", youtube: "https://youtu.be/SLu8hDOxtGg",
       descripcion: ["Creación del mundo audiovisual de Niños desde su comienzo, desde la conceptualización de las ideas hasta la ejecución."],
       creditos: ["Dirección: Santi García"],
