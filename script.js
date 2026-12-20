@@ -88,6 +88,24 @@ $("emailTxt2").textContent = C.email;
 document.querySelectorAll(".js-mail").forEach((a) => (a.href = "mailto:" + C.email));
 $("ig").href = C.instagram;
 $("li").href = C.linkedin;
+/* CV: un botón que, al pulsarlo, deja elegir idioma (cv: { es: "…pdf", en: "…pdf" } o un solo "…pdf") */
+(function cv() {
+  const files = typeof C.cv === "string" ? (C.cv ? { es: C.cv } : {}) : (C.cv || {});
+  const names = { es: "Español", en: "English" };
+  const langs = Object.keys(files).filter((k) => files[k]);
+  if (!langs.length) return;
+  $("cvItem").hidden = false;
+  langs.forEach((k) => {
+    const a = el("a", "cv-opt", names[k] || k.toUpperCase());
+    a.href = files[k]; a.setAttribute("download", ""); a.target = "_blank"; a.rel = "noopener";
+    $("cvOpts").appendChild(a);
+  });
+  $("cvBtn").addEventListener("click", () => {
+    if (langs.length === 1) { $("cvOpts").firstChild.click(); return; }
+    const open = $("cvItem").classList.toggle("is-open");
+    $("cvBtn").setAttribute("aria-expanded", open);
+  });
+})();
 const fillList = (id, items) => list(items).forEach((t) => $(id).appendChild(el("li", null, t)));
 fillList("servicios", C.servicios);
 fillList("clientes", C.clientes);

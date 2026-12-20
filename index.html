@@ -27,11 +27,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="icon" href="favicon.svg?v=20261211i" type="image/svg+xml" />
-  <link rel="icon" href="favicon-32.png?v=20261211i" type="image/png" sizes="32x32" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261211i" />
+  <link rel="icon" href="favicon.svg?v=20261220a" type="image/svg+xml" />
+  <link rel="icon" href="favicon-32.png?v=20261220a" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261220a" />
   <!-- ?v=… obliga al navegador a descargar la versión nueva tras cada cambio -->
-  <link rel="stylesheet" href="styles.css?v=20261211i" />
+  <link rel="stylesheet" href="styles.css?v=20261220a" />
 </head>
 <body data-view="home">
   <div class="frame">
@@ -105,6 +105,10 @@
             <li><a href="#" class="js-mail" id="emailTxt"></a></li>
             <li><a href="#" id="ig" target="_blank" rel="noopener">Instagram</a></li>
             <li><a href="#" id="li" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li id="cvItem" hidden>
+              <button type="button" id="cvBtn" class="cv-link" aria-expanded="false">Descargar CV <span>↓</span></button>
+              <span class="cv-opts" id="cvOpts"></span>
+            </li>
           </ul></div>
         </div>
       </div>
@@ -190,6 +194,6 @@
 
   <!-- contenido.js se pide siempre fresco: lo que cambies en GitHub se ve en cuanto se publica -->
   <script>document.write('<script src="contenido.js?t=' + Date.now() + '"><\/script>');</script>
-  <script src="script.js?v=20261211i"></script>
+  <script src="script.js?v=20261220a"></script>
 </body>
 </html>

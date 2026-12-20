@@ -35,7 +35,9 @@ window.CONTENIDO = {
   // ---------- Página About ----------
   presentacion: "Hola, soy Santi García. Igual nos conocemos o igual no. Dedico mi tiempo a tratar de encontrar formas creativas de contar lo ordinario, espero que te guste lo que ves.",
   fotoAbout: "about.jpg",
-  servicios: ["Dirección Creativa", "Fotografía", "Vídeo"],
+  servicios: ["Dirección Creativa", "Fotografía", "Vídeo", "Edición", "Motion Graphics", "Diseño Gráfico", "IA generativa"],
+  // CV para descargar desde About: al pulsar, se elige idioma. Deja "" en uno para quitarlo.
+  cv: { es: "cv-santi-garcia-es.pdf", en: "cv-santi-garcia-en.pdf" },
   clientes: ["Sonorama", "Niños", "La Milagrosa", "Siloé", "Javypablo", "Mr.Kilombo"],
 
   // ---------- Portada ----------
@@ -151,12 +153,12 @@ window.CONTENIDO = {
         "En este fanzine recojo algunos de los momentos del viaje. Cada ejemplar es único: algunas de sus páginas llevan intervención a mano, así que no hay dos iguales.",
       ],
       // recorte de prensa que acompaña al texto
-      noticia: { imagen: "noticia-ser.jpg", pie: "Cadena SER, 26 de abril de 2026" },
+      noticia: { imagen: "lab/noticia-ser.jpg", pie: "Cadena SER, 26 de abril de 2026" },
       // colofón opcional (letra pequeña), p. ej.: "A5, 44 páginas. Bamako, Mali, 2026."
       colofon: "",
       contacto: "¿Quieres una copia? Escríbeme",
       // fotos sueltas sobre la mesa del Lab: se arrastran y se "revelan" al tocarlas
-      fotos: ["fanzine-fotos/foto-1.jpg", "fanzine-fotos/foto-2.jpg", "fanzine-fotos/foto-3.jpg", "fanzine-fotos/foto-4.jpg", "fanzine-fotos/foto-moto.jpg"],
+      fotos: ["lab/foto-1.jpg", "lab/foto-2.jpg", "lab/foto-3.jpg", "lab/foto-4.jpg", "lab/foto-moto.jpg"],
       // visor: se ven las primeras "libres" páginas; el resto aparece bloqueado
       fanzine: { carpeta: "fanzine", paginas: 44, libres: 22 },
     },
